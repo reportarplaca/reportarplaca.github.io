@@ -683,11 +683,134 @@ function crearNombre() {
 /* =====================================
    PUBLICAR NOMBRE Y MENCIÓN
 ===================================== */
+```javascript
 async function publicarNombre() {
+
     if (!supabaseCliente) {
         alert("No hay conexión con el servidor. Recargue la página.");
         return;
     }
+
+    const boton = document.getElementById("botonEnviar");
+
+    const nombre = document.getElementById("nuevoNombre").value.trim();
+    const texto = document.getElementById("nuevaMencion").value.trim();
+    const tipo = document.getElementById("tipoMascota").value;
+    const ubicacion = document.getElementById("ubicacionMascota").value;
+
+    // Validaciones
+    if (!nombre || !texto) {
+        alert("Escriba el nombre y la primera mención.");
+        return;
+    }
+
+    if (nombre.length > 100) {
+        alert("El nombre no puede superar los 100 caracteres.");
+        return;
+    }
+
+    if (texto.length > 2000) {
+        alert("El mensaje no puede superar los 2000 caracteres.");
+        return;
+    }
+
+    if (!tipo) {
+        alert("Seleccione el tipo de mascota.");
+        return;
+    }
+
+    if (!ubicacion) {
+        alert("Seleccione dónde se perdió la mascota.");
+        return;
+    }
+
+    boton.disabled = true;
+    boton.textContent = "Enviando...";
+
+    document.getElementById("mensajeEstado").textContent =
+        "Preparando publicación...";
+
+    try {
+
+        // Comprobar si existe una sesión.
+        let resultadoSesion =
+            await supabaseCliente.auth.getSession();
+
+        if (resultadoSesion.error) {
+            throw resultadoSesion.error;
+        }
+
+        // Si no existe sesión, crear una sesión anónima.
+        if (!resultadoSesion.data.session) {
+
+            document.getElementById("mensajeEstado").textContent =
+                "Conectando como visitante...";
+
+            const nuevaSesion =
+                await supabaseCliente.auth.signInAnonymously();
+
+            if (nuevaSesion.error) {
+                throw nuevaSesion.error;
+            }
+
+            if (!nuevaSesion.data.session) {
+                throw new Error(
+                    "No se pudo crear la sesión anónima."
+                );
+            }
+        }
+
+        // Publicar en Supabase.
+        document.getElementById("mensajeEstado").textContent =
+            "Publicando, espere un momento...";
+
+        const respuesta = await supabaseCliente.rpc(
+            "publicar_mencion",
+            {
+                p_nombre: nombre,
+                p_tipo: tipo,
+                p_ubicacion: ubicacion,
+                p_texto: texto
+            }
+        );
+
+        if (respuesta.error) {
+            throw respuesta.error;
+        }
+
+        // Limpiar buscador.
+        document.getElementById("buscador").value = "";
+
+        // Cerrar formulario.
+        cerrarFormulario();
+
+        // Actualizar publicaciones.
+        await cargarDatos();
+
+        alert(
+            "Su nombre y mención fueron publicados correctamente."
+        );
+
+    } catch (error) {
+
+        console.error("Error al publicar:", error);
+
+        alert(
+            "No se pudo publicar.\n\nDetalle: " +
+            (error.message || "Error desconocido")
+        );
+
+        document.getElementById("mensajeEstado").textContent =
+            "No se pudo publicar. Intente nuevamente.";
+
+    } finally {
+
+        boton.disabled = false;
+        boton.textContent = "Enviar";
+
+    }
+}
+```
     const boton = document.getElementById("botonEnviar");
     const nombre = document.getElementById("nuevoNombre").value.trim();
     const texto = document.getElementById("nuevaMencion").value.trim();
