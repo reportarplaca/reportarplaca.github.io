@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Buscador de menciones</title>
 
-<!-- CONEXIÓN CON SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -377,6 +376,7 @@ body {
     margin-top: 12px;
     min-height: 20px;
 }
+
 /* ADMINISTRADOR */
 
 .boton-admin {
@@ -443,6 +443,7 @@ body {
     cursor: pointer;
     margin: 15px 0;
 }
+
 /* MÓVILES */
 
 @media(max-width: 600px) {
@@ -662,6 +663,7 @@ body {
     </div>
 
 </div>
+
 <!-- ACCESO ADMINISTRADOR -->
 
 <button class="boton-admin" onclick="abrirAdmin()">
@@ -697,6 +699,7 @@ body {
     </div>
 
 </div>
+
 <!-- BUSCADOR -->
 
 <div class="busqueda">
@@ -749,11 +752,9 @@ const SUPABASE_URL = "https://hedltgylzyqgwdggdaqh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ThIgh3kduDAvtiP-Fd5vcw_iXZIjJr4";
 
 let supabaseCliente = null;
-
 let datos = [];
-
 let cargando = false;
-    let adminActivo = false;
+let adminActivo = false;
 
 
 /* =====================================
@@ -772,11 +773,11 @@ function iniciarSupabase() {
             SUPABASE_URL,
             SUPABASE_KEY
         );
+
         verificarAdmin();
 
         cargarDatos();
 
-        // Actualizar la página cada 15 segundos
         setInterval(cargarDatos, 15000);
 
     } catch (error) {
@@ -805,7 +806,6 @@ async function cargarDatos() {
 
     try {
 
-        // Cargar nombres
         const respuestaNombres = await supabaseCliente
             .from("nombres")
             .select("*");
@@ -816,22 +816,17 @@ async function cargarDatos() {
 
         const nombres = respuestaNombres.data || [];
 
-        // Si todavía no hay nombres
         if (nombres.length === 0) {
 
             datos = [];
 
             mostrarCuadros();
 
-            cargando = false;
-
             return;
         }
 
-        // Obtener identificadores
         const ids = nombres.map(item => item.id);
 
-        // Cargar todas las menciones
         const respuestaMenciones = await supabaseCliente
             .from("menciones")
             .select("*")
@@ -844,7 +839,6 @@ async function cargarDatos() {
 
         const menciones = respuestaMenciones.data || [];
 
-        // Organizar nombres y menciones
         datos = nombres.map(item => {
 
             const mencionesDelNombre = menciones
@@ -894,9 +888,7 @@ async function cargarDatos() {
 function mostrarCuadros() {
 
     const contenedor = document.getElementById("cuadros");
-
     const buscador = document.getElementById("buscador");
-
     const descripcion = document.getElementById("descripcion");
 
     const busqueda = buscador.value.toLowerCase().trim();
@@ -906,8 +898,6 @@ function mostrarCuadros() {
     descripcion.style.display =
         busqueda !== "" ? "none" : "block";
 
-    // Más menciones primero.
-    // Si tienen igual cantidad, el más reciente primero.
     let lista = [...datos].sort((a, b) => {
 
         const diferencia = Number(b.veces) - Number(a.veces);
@@ -936,31 +926,24 @@ function mostrarCuadros() {
     lista.forEach(item => {
 
         const cuadro = document.createElement("div");
-
         cuadro.className = "cuadro";
 
         const nombre = document.createElement("div");
-
         nombre.className = "nombre";
-
         nombre.textContent = item.nombre;
 
         const estrellas = document.createElement("div");
-
         estrellas.className = "estrellas";
 
-        // Crear cinco estrellas
         for (let i = 1; i <= 5; i++) {
 
             const estrella = document.createElement("span");
-
             estrella.innerHTML = "&#9733;";
 
             if (i <= item.estrellas) {
 
                 estrella.className = "roja";
 
-                // Oscurecer las estrellas si hay más de cinco menciones
                 if (item.veces > 5) {
 
                     const oscurecimiento = Math.min(
@@ -974,7 +957,6 @@ function mostrarCuadros() {
 
                     estrella.style.color =
                         "rgb(" + rojo + ", 0, 0)";
-
                 }
 
             } else {
@@ -988,7 +970,6 @@ function mostrarCuadros() {
         }
 
         cuadro.appendChild(nombre);
-
         cuadro.appendChild(estrellas);
 
         cuadro.onclick = function() {
@@ -1009,13 +990,9 @@ function mostrarCuadros() {
 function crearNombre() {
 
     document.getElementById("nuevoNombre").value = "";
-
     document.getElementById("nuevaMencion").value = "";
-
     document.getElementById("tipoMascota").value = "";
-
     document.getElementById("ubicacionMascota").value = "";
-
     document.getElementById("mensajeEstado").textContent = "";
 
     document.getElementById("formularioCrear").style.display = "block";
@@ -1032,7 +1009,6 @@ async function publicarNombre() {
     if (!supabaseCliente) {
 
         alert("No hay conexión con el servidor. Recargue la página.");
-
         return;
 
     }
@@ -1040,68 +1016,43 @@ async function publicarNombre() {
     const boton = document.getElementById("botonEnviar");
 
     const nombre = document.getElementById("nuevoNombre").value.trim();
-
     const texto = document.getElementById("nuevaMencion").value.trim();
-
     const tipo = document.getElementById("tipoMascota").value;
-
     const ubicacion = document.getElementById("ubicacionMascota").value;
 
-
-    // Validar nombre y mensaje
     if (!nombre || !texto) {
-
         alert("Escriba el nombre y la primera mención.");
-
         return;
-
     }
 
     if (nombre.length > 100) {
-
         alert("El nombre no puede superar los 100 caracteres.");
-
         return;
-
     }
 
     if (texto.length > 2000) {
-
         alert("El mensaje no puede superar los 2000 caracteres.");
-
         return;
-
     }
 
     if (!tipo) {
-
         alert("Seleccione el tipo de mascota.");
-
         return;
-
     }
 
     if (!ubicacion) {
-
         alert("Seleccione dónde se perdió la mascota.");
-
         return;
-
     }
 
-
-    // Evitar doble publicación
     boton.disabled = true;
-
     boton.textContent = "Enviando...";
 
     document.getElementById("mensajeEstado").textContent =
         "Publicando, espere un momento...";
 
-
     try {
 
-        // Enviar al procedimiento de Supabase
         const respuesta = await supabaseCliente.rpc(
             "publicar_mencion",
             {
@@ -1116,13 +1067,10 @@ async function publicarNombre() {
             throw respuesta.error;
         }
 
-        // Limpiar buscador
         document.getElementById("buscador").value = "";
 
-        // Cerrar formulario
         cerrarFormulario();
 
-        // Actualizar publicaciones
         await cargarDatos();
 
         alert("Su nombre y mención fueron publicados correctamente.");
@@ -1142,7 +1090,6 @@ async function publicarNombre() {
     } finally {
 
         boton.disabled = false;
-
         boton.textContent = "Enviar";
 
     }
@@ -1185,82 +1132,56 @@ function verMenciones(id) {
     item.menciones.forEach((mencion, indice) => {
 
         const titulo = document.createElement("div");
-
         titulo.className = "titulo-perdido";
-
         titulo.textContent = "PERDIDO " + (indice + 1);
 
         const div = document.createElement("div");
-
         div.className = "mencion";
 
-
-        // Tipo de mascota
         const filaTipo = document.createElement("div");
 
         const etiquetaTipo = document.createElement("span");
-
         etiquetaTipo.className = "etiqueta-dato";
-
         etiquetaTipo.textContent = "Tipo de mascota: ";
 
         const valorTipo = document.createElement("span");
-
         valorTipo.className = "valor-dato";
-
         valorTipo.textContent = mencion.tipo || "";
 
         filaTipo.appendChild(etiquetaTipo);
-
         filaTipo.appendChild(valorTipo);
 
-
-        // Ubicación
         const filaUbicacion = document.createElement("div");
 
         const etiquetaUbicacion = document.createElement("span");
-
         etiquetaUbicacion.className = "etiqueta-dato";
-
         etiquetaUbicacion.textContent = "Ubicación: ";
 
         const valorUbicacion = document.createElement("span");
-
         valorUbicacion.className = "valor-dato";
-
         valorUbicacion.textContent = mencion.ubicacion || "";
 
         filaUbicacion.appendChild(etiquetaUbicacion);
-
         filaUbicacion.appendChild(valorUbicacion);
 
-
-        // Mensaje
         const texto = document.createElement("div");
-
         texto.textContent = mencion.texto || "";
 
-
         div.appendChild(filaTipo);
-
         div.appendChild(filaUbicacion);
-
         div.appendChild(texto);
 
-
         lista.appendChild(titulo);
-
         lista.appendChild(div);
 
     });
 
-    document.getElementById("ventana").style.display = "block";
+    // Mostrar los botones de administrador solamente si inició sesión
     if (adminActivo) {
 
         const botonEliminar = document.createElement("button");
 
         botonEliminar.className = "boton-eliminar";
-
         botonEliminar.textContent = "ELIMINAR CUADRO";
 
         botonEliminar.onclick = function() {
@@ -1272,13 +1193,15 @@ function verMenciones(id) {
         const botonSalir = document.createElement("button");
 
         botonSalir.className = "boton-admin-cerrar";
-
         botonSalir.textContent = "Cerrar sesión de administrador";
-
         botonSalir.onclick = cerrarSesionAdmin;
 
         lista.appendChild(botonSalir);
+
     }
+
+    document.getElementById("ventana").style.display = "block";
+
 }
 
 
@@ -1292,27 +1215,46 @@ function cerrarVentana() {
 
 }
 
+
 /* =====================================
    ADMINISTRADOR
 ===================================== */
 
 function abrirAdmin() {
+
     document.getElementById("panelAdmin").style.display = "block";
+
 }
 
 function cerrarAdmin() {
+
     document.getElementById("panelAdmin").style.display = "none";
+
 }
 
 async function verificarAdmin() {
+
     if (!supabaseCliente) return;
 
-    const respuesta = await supabaseCliente.rpc("es_administrador");
+    try {
 
-    adminActivo = !respuesta.error && respuesta.data === true;
+        const respuesta = await supabaseCliente.rpc("es_administrador");
+
+        adminActivo = !respuesta.error && respuesta.data === true;
+
+    } catch (error) {
+
+        console.error("Error al verificar administrador:", error);
+
+        adminActivo = false;
+
+    }
+
 }
 
+
 async function iniciarSesionAdmin() {
+
     const email = document.getElementById("adminEmail").value.trim();
     const password = document.getElementById("adminPassword").value;
     const mensaje = document.getElementById("mensajeAdmin");
@@ -1322,31 +1264,67 @@ async function iniciarSesionAdmin() {
         return;
     }
 
-    const respuesta = await supabaseCliente.auth.signInWithPassword({
-        email: email,
-        password: password
-    });
+    const boton = document.querySelector(".boton-admin-entrar");
 
-    if (respuesta.error) {
-        mensaje.textContent = "Correo o contraseña incorrectos.";
-        return;
+    boton.disabled = true;
+    boton.textContent = "Entrando...";
+
+    try {
+
+        const respuesta = await supabaseCliente.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (respuesta.error) {
+            throw respuesta.error;
+        }
+
+        const comprobacion = await supabaseCliente.rpc("es_administrador");
+
+        if (comprobacion.error || comprobacion.data !== true) {
+
+            adminActivo = false;
+
+            await supabaseCliente.auth.signOut();
+
+            mensaje.textContent =
+                "Esta cuenta no tiene permisos de administrador.";
+
+            return;
+
+        }
+
+        adminActivo = true;
+
+        document.getElementById("adminPassword").value = "";
+
+        mensaje.textContent = "";
+
+        cerrarAdmin();
+
+        alert("Sesión de administrador iniciada correctamente.");
+
+    } catch (error) {
+
+        console.error("Error al iniciar sesión:", error);
+
+        mensaje.textContent =
+            "Correo o contraseña incorrectos.";
+
+    } finally {
+
+        boton.disabled = false;
+        boton.textContent = "Entrar";
+
     }
 
-    const comprobacion = await supabaseCliente.rpc("es_administrador");
-
-    if (comprobacion.error || comprobacion.data !== true) {
-        adminActivo = false;
-        await supabaseCliente.auth.signOut();
-        mensaje.textContent = "Esta cuenta no tiene permisos de administrador.";
-        return;
-    }
-
-    adminActivo = true;
-    document.getElementById("adminPassword").value = "";
-    cerrarAdmin();
-
-    alert("Sesión de administrador iniciada correctamente.");
 }
+
+
+/* =====================================
+   ELIMINAR CUADRO COMO ADMINISTRADOR
+===================================== */
 
 async function eliminarCuadro(id) {
 
@@ -1355,38 +1333,37 @@ async function eliminarCuadro(id) {
         return;
     }
 
-    const boton = document.querySelector(".boton-eliminar");
-
-    if (boton) {
-        boton.disabled = true;
-        boton.textContent = "ELIMINANDO...";
-    }
-
     const confirmar = confirm(
         "¿Seguro que quieres eliminar este cuadro y todas sus menciones? Esta acción no se puede deshacer."
     );
 
-    if (!confirmar) {
-        if (boton) {
-            boton.disabled = false;
-            boton.textContent = "ELIMINAR CUADRO";
-        }
-        return;
-    }
+    if (!confirmar) return;
+
+    const boton = document.querySelector(".boton-eliminar");
 
     try {
 
-        // Comprobar nuevamente los permisos
+        if (boton) {
+            boton.disabled = true;
+            boton.textContent = "ELIMINANDO...";
+        }
+
+        // Comprobar que la sesión sigue siendo de administrador
         const comprobacion = await supabaseCliente.rpc("es_administrador");
 
         if (comprobacion.error || comprobacion.data !== true) {
+
             adminActivo = false;
+
             alert("Tu sesión de administrador no está activa. Inicia sesión nuevamente.");
+
             cerrarVentana();
+
             return;
+
         }
 
-        // Eliminar el cuadro en Supabase
+        // Solicitar a Supabase la eliminación
         const respuesta = await supabaseCliente.rpc(
             "eliminar_nombre_admin",
             { p_nombre_id: id }
@@ -1396,25 +1373,30 @@ async function eliminarCuadro(id) {
             throw respuesta.error;
         }
 
-        // Quitar el cuadro de la lista local inmediatamente
-        datos = datos.filter(item => Number(item.id) !== Number(id));
+        // Quitar el cuadro de la lista local
+        datos = datos.filter(item =>
+            Number(item.id) !== Number(id)
+        );
 
-        // Actualizar los cuadros visibles
+        // Actualizar la página
         mostrarCuadros();
 
-        // Cerrar la ventana
+        // Cerrar la ventana de menciones
         cerrarVentana();
 
         alert("El cuadro y todas sus menciones fueron eliminados correctamente.");
 
-        // Volver a cargar los datos del servidor
+        // Volver a consultar Supabase
         await cargarDatos();
 
     } catch (error) {
 
         console.error("Error al eliminar:", error);
 
-        alert("No se pudo eliminar el cuadro:\n" + (error.message || "Error desconocido"));
+        alert(
+            "No se pudo eliminar el cuadro:\n" +
+            (error.message || "Error desconocido")
+        );
 
         if (boton) {
             boton.disabled = false;
@@ -1424,29 +1406,11 @@ async function eliminarCuadro(id) {
     }
 
 }
-    }
 
-    const confirmar = confirm(
-        "¿Seguro que quieres eliminar este cuadro y todas sus menciones? Esta acción no se puede deshacer."
-    );
 
-    if (!confirmar) return;
-
-    const respuesta = await supabaseCliente.rpc(
-        "eliminar_nombre_admin",
-        { p_nombre_id: id }
-    );
-
-    if (respuesta.error) {
-        alert("No se pudo eliminar: " + respuesta.error.message);
-        return;
-    }
-
-    cerrarVentana();
-    await cargarDatos();
-
-    alert("El cuadro y sus menciones fueron eliminados.");
-}
+/* =====================================
+   CERRAR SESIÓN DE ADMINISTRADOR
+===================================== */
 
 async function cerrarSesionAdmin() {
 
@@ -1469,10 +1433,17 @@ async function cerrarSesionAdmin() {
     }
 
 }
-    
+
+
 /* =====================================
    HACER FUNCIONES ACCESIBLES
 ===================================== */
+
+window.crearNombre = crearNombre;
+window.publicarNombre = publicarNombre;
+window.cerrarFormulario = cerrarFormulario;
+window.cerrarVentana = cerrarVentana;
+window.mostrarCuadros = mostrarCuadros;
 
 window.abrirAdmin = abrirAdmin;
 window.cerrarAdmin = cerrarAdmin;
