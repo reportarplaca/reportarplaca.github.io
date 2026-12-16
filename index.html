@@ -265,6 +265,7 @@ body {
     color: black;
     font-weight: bold;
     background-color: #FCE36D;
+    text-transform: uppercase;
 }
 
 .fila-nombre input::placeholder {
@@ -978,7 +979,7 @@ function mostrarCuadros() {
 
         nombre.className = "nombre";
 
-        nombre.textContent = item.nombre;
+        nombre.textContent = item.nombre.toUpperCase();
 
 
         const estrellas = document.createElement("div");
@@ -1055,9 +1056,10 @@ function cerrarFormulario() {
 async function publicarNombre() {
 
     const nombre = document
-        .getElementById("nuevoNombre")
-        .value
-        .trim();
+    .getElementById("nuevoNombre")
+    .value
+    .trim()
+    .toUpperCase();
 
     const tipo = document
         .getElementById("tipoMascota")
