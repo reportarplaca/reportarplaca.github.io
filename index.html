@@ -732,35 +732,7 @@ async function publicarNombre() {
 
     try {
 
-        // Comprobar si existe una sesión.
-        let resultadoSesion =
-            await supabaseCliente.auth.getSession();
-
-        if (resultadoSesion.error) {
-            throw resultadoSesion.error;
-        }
-
-        // Si no existe sesión, crear una sesión anónima.
-        if (!resultadoSesion.data.session) {
-
-            document.getElementById("mensajeEstado").textContent =
-                "Conectando como visitante...";
-
-            const nuevaSesion =
-                await supabaseCliente.auth.signInAnonymously();
-
-            if (nuevaSesion.error) {
-                throw nuevaSesion.error;
-            }
-
-            if (!nuevaSesion.data.session) {
-                throw new Error(
-                    "No se pudo crear la sesión anónima."
-                );
-            }
-        }
-
-        // Publicar en Supabase.
+        // Publicar directamente, sin iniciar sesión.
         document.getElementById("mensajeEstado").textContent =
             "Publicando, espere un momento...";
 
@@ -787,9 +759,7 @@ async function publicarNombre() {
         // Actualizar publicaciones.
         await cargarDatos();
 
-        alert(
-            "Su nombre y mención fueron publicados correctamente."
-        );
+        alert("Su nombre y mención fueron publicados correctamente.");
 
     } catch (error) {
 
