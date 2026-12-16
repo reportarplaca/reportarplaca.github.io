@@ -844,19 +844,43 @@ async function actualizarDatos() {
             return item.id;
         });
 
-        const respuestaMenciones = await supabaseCliente
-            .from("menciones")
-            .select("*")
-            .in("nombre_id", ids)
-            .order("created_at", {
-                ascending: false
-            });
+        // CARGAR TODAS LAS MENCIONES POR GRUPOS DE 6
 
-        if (respuestaMenciones.error) {
-            throw respuestaMenciones.error;
-        }
+let menciones = [];
 
-        const menciones = respuestaMenciones.data || [];
+let desde = 0;
+
+const cantidadPorGrupo = 6;
+
+while (true) {
+
+    const respuestaMenciones = await supabaseCliente
+        .from("menciones")
+        .select("*")
+        .in("nombre_id", ids)
+        .order("created_at", {
+            ascending: false
+        })
+        .range(
+            desde,
+            desde + cantidadPorGrupo - 1
+        );
+
+    if (respuestaMenciones.error) {
+        throw respuestaMenciones.error;
+    }
+
+    const grupo = respuestaMenciones.data || [];
+
+    menciones = menciones.concat(grupo);
+
+    if (grupo.length < cantidadPorGrupo) {
+        break;
+    }
+
+    desde += cantidadPorGrupo;
+
+};
 
         datos = nombres.map(function (item) {
 
