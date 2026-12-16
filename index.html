@@ -1322,6 +1322,10 @@ function verMenciones(id) {
     // MOSTRAR LOS COMENTARIOS
     // =================================================
 
+      // =================================================
+    // MOSTRAR LOS COMENTARIOS
+    // =================================================
+
     item.menciones.forEach(function(mencion) {
 
         const caja = document.createElement("div");
@@ -1332,7 +1336,7 @@ function verMenciones(id) {
         const tipo = document.createElement("div");
 
         tipo.innerHTML =
-            '<span class="etiqueta-dato">Tipo: </span>';
+            '<span class="etiqueta-dato">Tipo de vehículo: </span>';
 
         const valorTipo = document.createElement("span");
 
@@ -1346,7 +1350,7 @@ function verMenciones(id) {
         const ubicacion = document.createElement("div");
 
         ubicacion.innerHTML =
-            '<span class="etiqueta-dato">Ubicación: </span>';
+            '<span class="etiqueta-dato">Disciplina: </span>';
 
         const valorUbicacion = document.createElement("span");
 
@@ -1358,25 +1362,9 @@ function verMenciones(id) {
         ubicacion.appendChild(valorUbicacion);
 
 
-        const texto = document.createElement("div");
-
-        texto.innerHTML =
-            '<span class="etiqueta-dato">Mensaje:</span>';
-
-        const valorTexto = document.createElement("div");
-
-        valorTexto.className = "valor-dato";
-
-        valorTexto.textContent = mencion.texto || "";
-
-        texto.appendChild(valorTexto);
-
-
         caja.appendChild(tipo);
 
         caja.appendChild(ubicacion);
-
-        caja.appendChild(texto);
 
 
         // BOTÓN ELIMINAR COMENTARIO
