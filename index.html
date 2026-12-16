@@ -1032,6 +1032,23 @@ function mostrarCuadros() {
             estrellas.appendChild(estrella);
 
         }
+        // MOSTRAR EL NÚMERO DE COMENTARIOS SI SUPERA 5
+
+if (Number(item.veces) > 5) {
+
+    const contador = document.createElement("span");
+
+    contador.textContent = " " + item.veces + "+";
+
+    contador.style.fontSize = "20px";
+
+    contador.style.color = "black";
+
+    contador.style.fontWeight = "bold";
+
+    estrellas.appendChild(contador);
+
+}
 
 
         cuadro.appendChild(nombre);
