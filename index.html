@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -760,7 +761,7 @@ let adminActivo = false;
    INICIAR CONEXIÓN
 ===================================== */
 
-function iniciarSupabase() {
+async function iniciarSupabase() {
 
     try {
 
@@ -773,10 +774,12 @@ function iniciarSupabase() {
             SUPABASE_KEY
         );
 
-        verificarAdmin();
+        // Esperar a comprobar la sesión antes de cargar los datos.
+        await verificarAdmin();
 
-        cargarDatos();
+        await cargarDatos();
 
+        // Actualizar los cuadros cada 15 segundos.
         setInterval(cargarDatos, 15000);
 
     } catch (error) {
@@ -785,6 +788,46 @@ function iniciarSupabase() {
 
         document.getElementById("mensajeEstado").textContent =
             "No se pudo conectar con el servidor.";
+
+    }
+
+}
+
+
+/* =====================================
+   VERIFICAR ADMINISTRADOR
+===================================== */
+
+async function verificarAdmin() {
+
+    if (!supabaseCliente) {
+        adminActivo = false;
+        return false;
+    }
+
+    try {
+
+        const sesion = await supabaseCliente.auth.getSession();
+
+        if (sesion.error || !sesion.data.session) {
+            adminActivo = false;
+            return false;
+        }
+
+        const respuesta = await supabaseCliente.rpc("es_administrador");
+
+        adminActivo =
+            !respuesta.error && respuesta.data === true;
+
+        return adminActivo;
+
+    } catch (error) {
+
+        console.error("Error al verificar administrador:", error);
+
+        adminActivo = false;
+
+        return false;
 
     }
 
@@ -890,6 +933,10 @@ function mostrarCuadros() {
     const buscador = document.getElementById("buscador");
     const descripcion = document.getElementById("descripcion");
 
+    if (!contenedor || !buscador || !descripcion) {
+        return;
+    }
+
     const busqueda = buscador.value.toLowerCase().trim();
 
     contenedor.innerHTML = "";
@@ -913,7 +960,7 @@ function mostrarCuadros() {
     if (busqueda !== "") {
 
         lista = lista.filter(item =>
-            item.nombre.toLowerCase().includes(busqueda)
+            String(item.nombre || "").toLowerCase().includes(busqueda)
         );
 
     } else {
@@ -1175,7 +1222,7 @@ function verMenciones(id) {
 
     });
 
-    // Mostrar los botones de administrador solamente si inició sesión
+    // Mostrar botones de administrador solamente si inició sesión.
     if (adminActivo) {
 
         const botonEliminar = document.createElement("button");
@@ -1185,14 +1232,12 @@ function verMenciones(id) {
 
         botonEliminar.onclick = function(event) {
 
-    event.preventDefault();
-    event.stopPropagation();
+            event.preventDefault();
+            event.stopPropagation();
 
-    console.log("BOTÓN ELIMINAR PRESIONADO. ID:", item.id);
+            eliminarCuadro(item.id);
 
-    eliminarCuadro(item.id);
-
-};
+        };
 
         lista.appendChild(botonEliminar);
 
@@ -1238,28 +1283,17 @@ function cerrarAdmin() {
 
 }
 
-async function verificarAdmin() {
 
-    if (!supabaseCliente) return;
-
-    try {
-
-        const respuesta = await supabaseCliente.rpc("es_administrador");
-
-        adminActivo = !respuesta.error && respuesta.data === true;
-
-    } catch (error) {
-
-        console.error("Error al verificar administrador:", error);
-
-        adminActivo = false;
-
-    }
-
-}
-
+/* =====================================
+   INICIAR SESIÓN DE ADMINISTRADOR
+===================================== */
 
 async function iniciarSesionAdmin() {
+
+    if (!supabaseCliente) {
+        alert("No hay conexión con Supabase.");
+        return;
+    }
 
     const email = document.getElementById("adminEmail").value.trim();
     const password = document.getElementById("adminPassword").value;
@@ -1316,7 +1350,7 @@ async function iniciarSesionAdmin() {
         console.error("Error al iniciar sesión:", error);
 
         mensaje.textContent =
-            "Correo o contraseña incorrectos.";
+            error.message || "Correo o contraseña incorrectos.";
 
     } finally {
 
@@ -1334,90 +1368,8 @@ async function iniciarSesionAdmin() {
 
 async function eliminarCuadro(id) {
 
-    if (!adminActivo) {
-        alert("No tienes permisos para eliminar publicaciones.");
-        return;
-    }
-
-    const confirmar = confirm(
-        "¿Seguro que quieres eliminar este cuadro y todas sus menciones?"
-    );
-
-    if (!confirmar) return;
-
-    const boton = document.querySelector(".boton-eliminar");
-
-    try {
-
-        if (boton) {
-            boton.disabled = true;
-            boton.textContent = "ELIMINANDO...";
-        }
-
-        // Comprobar sesión de administrador
-        const sesion = await supabaseCliente.auth.getSession();
-
-        if (!sesion.data.session) {
-            throw new Error("La sesión de administrador ha terminado.");
-        }
-
-        // Verificar permisos
-        const comprobacion = await supabaseCliente.rpc("es_administrador");
-
-        if (comprobacion.error || comprobacion.data !== true) {
-            throw new Error("No tienes permisos para eliminar.");
-        }
-
-        // Eliminar cuadro y menciones
-        const respuesta = await supabaseCliente.rpc(
-            "eliminar_nombre_admin",
-            { p_nombre_id: id }
-        );
-
-        if (respuesta.error) {
-            throw respuesta.error;
-        }
-
-        if (respuesta.data !== true) {
-            throw new Error("No se encontró el cuadro o no pudo eliminarse.");
-        }
-
-        // Actualizar datos
-        datos = datos.filter(item =>
-            Number(item.id) !== Number(id)
-        );
-
-        mostrarCuadros();
-        cerrarVentana();
-
-        alert("Cuadro eliminado correctamente.");
-
-        await cargarDatos();
-
-    } catch (error) {
-
-        console.error("Error al eliminar:", error);
-
-        alert("Error al eliminar:\n" + error.message);
-
-    } finally {
-
-        // Reactivar el botón
-        const botones = document.querySelectorAll(".boton-eliminar");
-
-        botones.forEach(boton => {
-            boton.disabled = false;
-            boton.textContent = "ELIMINAR CUADRO";
-        });
-
-    }
-
-}
-
-     alert("LA FUNCIÓN DE ELIMINAR SÍ ESTÁ FUNCIONANDO. ID: " + id);
-
-    if (!adminActivo) {
-        alert("No tienes permisos para eliminar publicaciones.");
+    if (!supabaseCliente) {
+        alert("No hay conexión con Supabase.");
         return;
     }
 
@@ -1430,71 +1382,97 @@ async function eliminarCuadro(id) {
         "¿Seguro que quieres eliminar este cuadro y todas sus menciones? Esta acción no se puede deshacer."
     );
 
-    if (!confirmar) return;
+    if (!confirmar) {
+        return;
+    }
 
     const boton = document.querySelector(".boton-eliminar");
 
     try {
 
+        // Desactivar el botón mientras se procesa la eliminación.
         if (boton) {
             boton.disabled = true;
             boton.textContent = "ELIMINANDO...";
         }
 
-        // Comprobar que la sesión sigue siendo de administrador
+        // Comprobar que la sesión de administrador siga activa.
+        const sesion = await supabaseCliente.auth.getSession();
+
+        if (sesion.error || !sesion.data.session) {
+
+            adminActivo = false;
+
+            throw new Error(
+                "La sesión de administrador ha terminado. Inicie sesión nuevamente."
+            );
+
+        }
+
+        // Verificar nuevamente los permisos de administrador.
         const comprobacion = await supabaseCliente.rpc("es_administrador");
 
         if (comprobacion.error || comprobacion.data !== true) {
 
             adminActivo = false;
 
-            alert("Tu sesión de administrador no está activa. Inicia sesión nuevamente.");
-
-            cerrarVentana();
-
-            return;
+            throw new Error("No tienes permisos de administrador.");
 
         }
 
-        // Solicitar a Supabase la eliminación
+        // Solicitar a Supabase que elimine el cuadro y sus menciones.
         const respuesta = await supabaseCliente.rpc(
             "eliminar_nombre_admin",
-            { p_nombre_id: id }
+            {
+                p_nombre_id: id
+            }
         );
 
         if (respuesta.error) {
             throw respuesta.error;
         }
 
-        // Quitar el cuadro de la lista local
+        // La función SQL debe devolver true si eliminó correctamente.
+        if (respuesta.data !== true) {
+            throw new Error(
+                "Supabase no confirmó la eliminación. Compruebe la función eliminar_nombre_admin."
+            );
+        }
+
+        // Quitar el cuadro de los datos que se muestran en pantalla.
         datos = datos.filter(item =>
             Number(item.id) !== Number(id)
         );
 
-        // Actualizar la página
+        // Actualizar la página.
         mostrarCuadros();
 
-        // Cerrar la ventana de menciones
+        // Cerrar la ventana de menciones.
         cerrarVentana();
 
-        alert("El cuadro y todas sus menciones fueron eliminados correctamente.");
-
-        // Volver a consultar Supabase
+        // Volver a consultar los datos guardados en Supabase.
         await cargarDatos();
+
+        alert("El cuadro y todas sus menciones fueron eliminados correctamente.");
 
     } catch (error) {
 
         console.error("Error al eliminar:", error);
 
         alert(
-            "No se pudo eliminar el cuadro:\n" +
+            "No se pudo eliminar el cuadro:\n\n" +
             (error.message || "Error desconocido")
         );
 
-        if (boton) {
+    } finally {
+
+        // Reactivar el botón si todavía está visible.
+        const botones = document.querySelectorAll(".boton-eliminar");
+
+        botones.forEach(boton => {
             boton.disabled = false;
             boton.textContent = "ELIMINAR CUADRO";
-        }
+        });
 
     }
 
@@ -1509,7 +1487,11 @@ async function cerrarSesionAdmin() {
 
     try {
 
-        await supabaseCliente.auth.signOut();
+        const respuesta = await supabaseCliente.auth.signOut();
+
+        if (respuesta.error) {
+            throw respuesta.error;
+        }
 
         adminActivo = false;
 
@@ -1537,6 +1519,7 @@ window.publicarNombre = publicarNombre;
 window.cerrarFormulario = cerrarFormulario;
 window.cerrarVentana = cerrarVentana;
 window.mostrarCuadros = mostrarCuadros;
+window.verMenciones = verMenciones;
 
 window.abrirAdmin = abrirAdmin;
 window.cerrarAdmin = cerrarAdmin;
@@ -1549,11 +1532,10 @@ window.cerrarSesionAdmin = cerrarSesionAdmin;
    INICIAR PÁGINA
 ===================================== */
 
-mostrarCuadros();
-
 iniciarSupabase();
 
 </script>
 
 </body>
 </html>
+```
