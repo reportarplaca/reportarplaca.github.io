@@ -1219,11 +1219,16 @@ function verMenciones(id) {
                 
                 alert("EL CLIC DEL BOTÓN SÍ FUNCIONA");
 
-                eliminarMencionAdmin(
-                    boton.dataset.mencionId,
-                    boton.dataset.nombreId,
-                    boton
-                );
+                alert(
+    "ID DEL COMENTARIO: " + boton.dataset.mencionId +
+    "\nID DEL CUADRO: " + boton.dataset.nombreId
+);
+
+eliminarMencionAdmin(
+    boton.dataset.mencionId,
+    boton.dataset.nombreId,
+    boton
+);
 
                 return;
             }
