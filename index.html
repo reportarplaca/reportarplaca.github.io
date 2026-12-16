@@ -1334,6 +1334,86 @@ async function iniciarSesionAdmin() {
 
 async function eliminarCuadro(id) {
 
+    if (!adminActivo) {
+        alert("No tienes permisos para eliminar publicaciones.");
+        return;
+    }
+
+    const confirmar = confirm(
+        "¿Seguro que quieres eliminar este cuadro y todas sus menciones?"
+    );
+
+    if (!confirmar) return;
+
+    const boton = document.querySelector(".boton-eliminar");
+
+    try {
+
+        if (boton) {
+            boton.disabled = true;
+            boton.textContent = "ELIMINANDO...";
+        }
+
+        // Comprobar sesión de administrador
+        const sesion = await supabaseCliente.auth.getSession();
+
+        if (!sesion.data.session) {
+            throw new Error("La sesión de administrador ha terminado.");
+        }
+
+        // Verificar permisos
+        const comprobacion = await supabaseCliente.rpc("es_administrador");
+
+        if (comprobacion.error || comprobacion.data !== true) {
+            throw new Error("No tienes permisos para eliminar.");
+        }
+
+        // Eliminar cuadro y menciones
+        const respuesta = await supabaseCliente.rpc(
+            "eliminar_nombre_admin",
+            { p_nombre_id: id }
+        );
+
+        if (respuesta.error) {
+            throw respuesta.error;
+        }
+
+        if (respuesta.data !== true) {
+            throw new Error("No se encontró el cuadro o no pudo eliminarse.");
+        }
+
+        // Actualizar datos
+        datos = datos.filter(item =>
+            Number(item.id) !== Number(id)
+        );
+
+        mostrarCuadros();
+        cerrarVentana();
+
+        alert("Cuadro eliminado correctamente.");
+
+        await cargarDatos();
+
+    } catch (error) {
+
+        console.error("Error al eliminar:", error);
+
+        alert("Error al eliminar:\n" + error.message);
+
+    } finally {
+
+        // Reactivar el botón
+        const botones = document.querySelectorAll(".boton-eliminar");
+
+        botones.forEach(boton => {
+            boton.disabled = false;
+            boton.textContent = "ELIMINAR CUADRO";
+        });
+
+    }
+
+}
+
      alert("LA FUNCIÓN DE ELIMINAR SÍ ESTÁ FUNCIONANDO. ID: " + id);
 
     if (!adminActivo) {
