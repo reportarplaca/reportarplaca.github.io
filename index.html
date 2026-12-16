@@ -1182,13 +1182,10 @@ function verMenciones(id) {
     const lista = document.getElementById("listaMenciones");
 
     titulo.textContent = item.nombre;
-
     lista.innerHTML = "";
 
-
     // =================================================
-    // DETECTOR DE CLICS PARA LOS BOTONES DE ADMINISTRAR
-    // Se configura una sola vez.
+    // CONFIGURAR LOS CLICS UNA SOLA VEZ
     // =================================================
 
     if (!lista.dataset.eventosConfigurados) {
@@ -1205,7 +1202,6 @@ function verMenciones(id) {
                 return;
             }
 
-
             // ELIMINAR COMENTARIO
 
             if (boton.classList.contains("boton-eliminar-mencion")) {
@@ -1219,7 +1215,6 @@ function verMenciones(id) {
                 return;
             }
 
-
             // ELIMINAR CUADRO
 
             if (boton.classList.contains("boton-eliminar")) {
@@ -1231,14 +1226,12 @@ function verMenciones(id) {
                 return;
             }
 
-
             // CERRAR SESIÓN
 
             if (boton.classList.contains("boton-sesion")) {
 
                 cerrarAdmin();
 
-                return;
             }
 
         });
@@ -1250,12 +1243,10 @@ function verMenciones(id) {
     // MOSTRAR LOS COMENTARIOS
     // =================================================
 
-    item.menciones.forEach(function (mencion) {
+    item.menciones.forEach(function(mencion) {
 
         const caja = document.createElement("div");
-
         caja.className = "mencion";
-
 
         const tipo = document.createElement("div");
 
@@ -1265,7 +1256,6 @@ function verMenciones(id) {
         const valorTipo = document.createElement("span");
 
         valorTipo.className = "valor-dato";
-
         valorTipo.textContent = mencion.tipo || "No indicado";
 
         tipo.appendChild(valorTipo);
@@ -1294,30 +1284,25 @@ function verMenciones(id) {
         const valorTexto = document.createElement("div");
 
         valorTexto.className = "valor-dato";
-
         valorTexto.textContent = mencion.texto || "";
 
         texto.appendChild(valorTexto);
 
 
         caja.appendChild(tipo);
-
         caja.appendChild(ubicacion);
-
         caja.appendChild(texto);
 
 
-        // BOTÓN PARA ELIMINAR COMENTARIO
+        // BOTÓN ELIMINAR COMENTARIO
 
         if (adminActivo) {
 
             const botonEliminar = document.createElement("button");
 
-            botonEliminar.className =
-                "boton-eliminar-mencion";
+            botonEliminar.className = "boton-eliminar-mencion";
 
-            botonEliminar.textContent =
-                "ELIMINAR COMENTARIO";
+            botonEliminar.textContent = "ELIMINAR COMENTARIO";
 
             botonEliminar.dataset.mencionId = mencion.id;
 
@@ -1327,14 +1312,13 @@ function verMenciones(id) {
 
         }
 
-
         lista.appendChild(caja);
 
     });
 
 
     // =================================================
-    // BOTONES DEL ADMINISTRADOR
+    // BOTONES DE ADMINISTRADOR
     // =================================================
 
     if (adminActivo) {
@@ -1342,11 +1326,9 @@ function verMenciones(id) {
         const botonEliminarCuadro =
             document.createElement("button");
 
-        botonEliminarCuadro.className =
-            "boton-eliminar";
+        botonEliminarCuadro.className = "boton-eliminar";
 
-        botonEliminarCuadro.textContent =
-            "ELIMINAR CUADRO";
+        botonEliminarCuadro.textContent = "ELIMINAR CUADRO";
 
         botonEliminarCuadro.dataset.nombreId = item.id;
 
@@ -1356,8 +1338,7 @@ function verMenciones(id) {
         const botonSesion =
             document.createElement("button");
 
-        botonSesion.className =
-            "boton-sesion";
+        botonSesion.className = "boton-sesion";
 
         botonSesion.textContent =
             "Cerrar sesión de administrador";
@@ -1370,7 +1351,6 @@ function verMenciones(id) {
     ventana.style.display = "block";
 
 }
-
 
 // =====================================================
 // 8. CERRAR LA VENTANA DE MENCIONES
