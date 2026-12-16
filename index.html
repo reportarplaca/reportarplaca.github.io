@@ -4,14 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Buscador de menciones</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 * {
     box-sizing: border-box;
 }
-
 body {
     margin: 0;
     padding: 10px;
@@ -19,7 +16,6 @@ body {
     background: white;
     color: black;
 }
-
 /* CARRETERA */
 .carretera {
     width: 100%;
@@ -33,7 +29,6 @@ body {
     overflow: hidden;
     position: relative;
 }
-
 .crear {
     position: absolute;
     top: 18%;
@@ -47,15 +42,12 @@ body {
     transform: skew(5deg);
     cursor: pointer;
 }
-
 .crear .titulo {
     font-size: 35px;
 }
-
 .crear .subtitulo {
     font-size: 23px;
 }
-
 /* BUSCADOR */
 .busqueda {
     border: 2px solid black;
@@ -63,7 +55,6 @@ body {
     max-width: 300px;
     padding: 18px;
 }
-
 .busqueda input {
     border: none;
     outline: none;
@@ -71,14 +62,12 @@ body {
     font-size: 28px;
     text-align: left;
 }
-
 /* DESCRIPCIÓN */
 .descripcion {
     text-align: center;
     font-size: 27px;
     margin: 25px 0;
 }
-
 /* CUADROS */
 .contenedor {
     display: grid;
@@ -88,7 +77,6 @@ body {
     width: 100%;
     margin: auto;
 }
-
 .cuadro {
     background: #fff000;
     border: 2px solid black;
@@ -103,7 +91,6 @@ body {
     padding: 4px 2px;
     overflow: hidden;
 }
-
 .nombre {
     font-size: clamp(17px, 3vw, 31px);
     color: black;
@@ -113,35 +100,29 @@ body {
     line-height: 1.2;
     margin: 0;
 }
-
 .estrellas {
     font-size: 17px;
     line-height: 21px;
     white-space: nowrap;
     overflow: visible;
 }
-
 .estrellas span:last-child:not(.roja):not(.blanca) {
     font-size: 17px !important;
     color: red !important;
     font-weight: 900 !important;
 }
-
 .roja {
     color: red;
     -webkit-text-stroke: 1px black;
 }
-
 .blanca {
     color: white;
     -webkit-text-stroke: 1px black;
 }
-
 .cuadro:hover {
     background: #ffdf00;
     transform: scale(1.03);
 }
-
 /* VENTANA DE MENCIONES */
 #ventana {
     display: none;
@@ -152,7 +133,6 @@ body {
     padding: 20px;
     overflow-y: auto;
 }
-
 .contenido {
     background: white;
     border: 2px solid black;
@@ -160,7 +140,6 @@ body {
     margin: 40px auto;
     padding: 20px;
 }
-
 .cerrar {
     background: red;
     color: white;
@@ -169,12 +148,10 @@ body {
     font-size: 18px;
     cursor: pointer;
 }
-
 #listaMenciones {
     font-size: 19px;
     padding: 10px;
 }
-
 .titulo-perdido {
     color: red;
     font-size: 23px;
@@ -182,7 +159,6 @@ body {
     margin: 20px 0 5px;
     text-align: center;
 }
-
 .mencion {
     background: #eee;
     padding: 12px;
@@ -190,19 +166,16 @@ body {
     border: 1px solid #aaa;
     white-space: pre-wrap;
 }
-
 .etiqueta-dato {
     color: #8b0000;
     font-size: 23px;
     font-weight: bold;
 }
-
 .valor-dato {
     color: black;
     font-size: 19px;
     font-weight: normal;
 }
-
 /* FORMULARIO */
 #formularioCrear {
     display: none;
@@ -213,7 +186,6 @@ body {
     padding: 15px;
     overflow-y: auto;
 }
-
 .formulario-contenido {
     background: white;
     border: 2px solid black;
@@ -223,7 +195,6 @@ body {
     padding: 25px;
     text-align: left;
 }
-
 .encabezado-formulario {
     display: flex;
     justify-content: space-between;
@@ -231,13 +202,11 @@ body {
     gap: 10px;
     margin-bottom: 12px;
 }
-
 .texto-encabezado {
     font-size: 19px;
     line-height: 1.35;
     flex: 1;
 }
-
 .imagen-gato {
     width: 115px;
     height: 85px;
@@ -247,19 +216,16 @@ body {
     font-size: 65px;
     flex-shrink: 0;
 }
-
 .fila-nombre {
     display: flex;
     align-items: center;
     gap: 8px;
     margin-bottom: 10px;
 }
-
 .fila-nombre label {
     font-size: 20px;
     white-space: nowrap;
 }
-
 .fila-nombre input {
     width: 23%;
     min-width: 0;
@@ -272,12 +238,10 @@ body {
     background-color: #FCE36D;
     text-transform: uppercase;
 }
-
 .fila-nombre input::placeholder {
     font-size: 17px;
     color: black;
 }
-
 .selector-mascota {
     width: 145px;
     height: 37px;
@@ -287,7 +251,6 @@ body {
     padding: 3px;
     flex-shrink: 0;
 }
-
 .formulario-contenido textarea {
     display: block;
     width: 100%;
@@ -299,23 +262,19 @@ body {
     font-family: Arial, sans-serif;
     resize: vertical;
 }
-
 .formulario-contenido textarea.secundaria {
     height: 75px;
 }
-
 .parte-inferior {
     display: flex;
     align-items: flex-start;
     gap: 15px;
     margin-top: 10px;
 }
-
 .selector-ubicacion {
     width: 43%;
     flex-shrink: 0;
 }
-
 .selector-ubicacion select {
     width: 100%;
     border: 2px solid black;
@@ -323,25 +282,21 @@ body {
     font-size: 16px;
     padding: 8px 3px;
 }
-
 .texto-ayuda {
     font-size: 17px;
     line-height: 1.5;
     padding-top: 3px;
 }
-
 .zona-envio {
     text-align: center;
     margin-top: 20px;
 }
-
 .botones-envio {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 12px;
 }
-
 .boton-enviar {
     background: #006b38;
     color: white;
@@ -350,11 +305,9 @@ body {
     font-size: 20px;
     cursor: pointer;
 }
-
 .boton-enviar:hover {
     background: #00894a;
 }
-
 .boton-cancelar {
     background: red;
     color: white;
@@ -363,20 +316,17 @@ body {
     font-size: 16px;
     cursor: pointer;
 }
-
 .mensaje-estado {
     color: #17633d;
     font-size: 16px;
     margin-top: 12px;
     min-height: 20px;
 }
-
 /* ADMINISTRACIÓN */
 .zona-admin {
     text-align: center;
     margin: 15px 0;
 }
-
 .boton-admin {
     background: #222;
     color: white;
@@ -386,11 +336,9 @@ body {
     font-weight: bold;
     cursor: pointer;
 }
-
 .boton-admin:hover {
     background: #444;
 }
-
 #panelAdmin {
     display: none;
     position: fixed;
@@ -400,7 +348,6 @@ body {
     padding: 20px;
     overflow-y: auto;
 }
-
 .panel-admin-contenido {
     background: white;
     border: 2px solid black;
@@ -409,7 +356,6 @@ body {
     padding: 25px;
     text-align: center;
 }
-
 .panel-admin-contenido input {
     display: block;
     width: 100%;
@@ -418,14 +364,12 @@ body {
     border: 2px solid black;
     font-size: 16px;
 }
-
 .botones-admin {
     display: flex;
     justify-content: center;
     gap: 12px;
     margin-top: 15px;
 }
-
 .botones-admin button {
     padding: 10px 25px;
     background: #222;
@@ -434,13 +378,11 @@ body {
     cursor: pointer;
     font-size: 16px;
 }
-
 #mensajeAdmin {
     margin-top: 15px;
     color: red;
     font-size: 15px;
 }
-
 .boton-eliminar {
     display: block;
     background: red;
@@ -451,7 +393,6 @@ body {
     cursor: pointer;
     font-size: 16px;
 }
-
 .boton-sesion {
     display: block;
     background: #222;
@@ -462,7 +403,6 @@ body {
     cursor: pointer;
     font-size: 15px;
 }
-
 .boton-eliminar-mencion {
     display: block;
     background: #b00000;
@@ -474,54 +414,43 @@ body {
     font-size: 14px;
     font-weight: bold;
 }
-
 .boton-eliminar-mencion:hover {
     background: #e00000;
 }
-
 .boton-eliminar-mencion:disabled,
 .boton-eliminar:disabled {
     background: #777;
     cursor: wait;
 }
-
 /* MÓVILES */
 @media(max-width: 600px) {
     .contenedor {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 14px 10px;
     }
-
     .carretera {
         height: 190px;
         margin: 10px 5px 20px;
     }
-
     .crear {
         left: 24%;
         width: 52%;
     }
-
     .crear .titulo {
         font-size: 21px;
     }
-
     .crear .subtitulo {
         font-size: 14px;
     }
-
     .descripcion {
         font-size: 20px;
     }
-
     .busqueda input {
         font-size: 19px;
     }
-
     .cuadro {
         min-height: 65px;
     }
-
    .nombre {
     font-size: clamp(17px, 4.8vw, 23px);
     font-weight: 900;
@@ -530,72 +459,57 @@ body {
     -webkit-text-stroke: 0.7px black;
     color: black;
 }
-
     .estrellas {
         font-size: 19px;
         line-height: 21px;
     }
-
     .formulario-contenido {
         margin: 10px auto;
         padding: 15px;
     }
-
     .texto-encabezado {
         font-size: 16px;
     }
-
     .imagen-gato {
         width: 85px;
         height: 70px;
         font-size: 52px;
     }
-
     .fila-nombre {
         flex-wrap: wrap;
     }
-
     .fila-nombre label {
         font-size: 18px;
     }
-
     .selector-mascota {
         width: 125px;
         font-size: 12px;
     }
-
     .fila-nombre input {
         flex: 1;
         min-width: 100px;
         height: 55px;
         font-size: 18px;
     }
-
     .formulario-contenido textarea {
         height: 130px;
         font-size: 16px;
     }
-
     .parte-inferior {
         gap: 10px;
     }
-
     .selector-ubicacion {
         width: 45%;
     }
-
     .selector-ubicacion select {
         font-size: 14px;
     }
-
     .texto-ayuda {
         font-size: 15px;
     }
-
     .etiqueta-dato {
         font-size: 20px;
     }
-
     .valor-dato {
         font-size: 17px;
     }
@@ -605,16 +519,9 @@ body {
         font-size: 24px !important;
     }
 }
-    .etiqueta-dato {
-    font-weight: 400 !important;
-    -webkit-text-stroke: 0 !important;
-    text-shadow: none !important;
-}
 </style>
 </head>
-
 <body>
-
 <!-- CARRETERA -->
 <div class="carretera" id="carretera">
     <div class="crear" onclick="crearNombre()">
@@ -625,45 +532,37 @@ body {
         </div>
     </div>
 </div>
-
 <!-- FORMULARIO -->
 <div id="formularioCrear">
     <div class="formulario-contenido">
-
         <div class="encabezado-formulario">
             <div class="texto-encabezado">
                 comenta tipo de mascota perdida<br>
                 y revisamos que sucede y ayudamos<br>
                 a buscar
             </div>
-
             <div class="imagen-gato">🐱</div>
         </div>
-
         <div class="fila-nombre">
             <label for="nuevoNombre">Nombre:</label>
-
             <input
                 type="text"
                 id="nuevoNombre"
                 placeholder="Nombre"
                 maxlength="100">
-
             <select class="selector-mascota" id="tipoMascota">
-                <option value="">Tipo de Vehiculo</option>
-                <option value="Carro">Carro</option>
-                <option value="Moto">Moto</option>
-                <option value="Camion">Camion</option>
-                <option value="Motocarro">Motocarro</option>
+                <option value="">Tipo de mascota</option>
+                <option value="Gato">Gato</option>
+                <option value="Perro">Perro</option>
+                <option value="Ave">Ave</option>
+                <option value="Conejo">Conejo</option>
                 <option value="Otro">Otro</option>
             </select>
         </div>
-
         <textarea
             id="nuevaMencion"
             placeholder="Escriba su mensaje aquí..."
             maxlength="2000"></textarea>
-
         <div class="parte-inferior">
             <div class="selector-ubicacion">
                 <select id="ubicacionMascota">
@@ -674,12 +573,10 @@ body {
                     <option value="Desconocido">Desconocido</option>
                 </select>
             </div>
-
             <div class="texto-ayuda">
                 si encontramos su mascota nos tiene que decir gracias
             </div>
         </div>
-
         <div class="zona-envio">
             <div class="botones-envio">
                 <button
@@ -688,52 +585,43 @@ body {
                     onclick="publicarNombre()">
                     Enviar
                 </button>
-
                 <button
                     class="boton-cancelar"
                     onclick="cerrarFormulario()">
                     Cancelar
                 </button>
             </div>
-
             <div class="mensaje-estado" id="mensajeEstado"></div>
         </div>
     </div>
 </div>
-
 <!-- BOTÓN ADMINISTRACIÓN -->
 <div class="zona-admin">
     <button class="boton-admin" onclick="abrirAdmin()">
         ADMINISTRACIÓN
     </button>
 </div>
-
 <!-- VENTANA DE INICIO DE SESIÓN -->
 <div id="panelAdmin">
     <div class="panel-admin-contenido">
         <h2>Administrador</h2>
-
         <input
             type="email"
             id="adminEmail"
             placeholder="Correo electrónico"
             autocomplete="username">
-
         <input
             type="password"
             id="adminPassword"
             placeholder="Contraseña"
             autocomplete="current-password">
-
         <div class="botones-admin">
             <button onclick="iniciarSesionAdmin()">Entrar</button>
             <button onclick="cerrarAdmin()">Cerrar</button>
         </div>
-
         <div id="mensajeAdmin"></div>
     </div>
 </div>
-
 <!-- BUSCADOR -->
 <div class="busqueda">
     <input
@@ -742,23 +630,18 @@ body {
         placeholder="Buscar Gato"
         oninput="mostrarCuadros()">
 </div>
-
 <!-- DESCRIPCIÓN -->
 <div class="descripcion" id="descripcion">
     Ultimos 30 cuadros publicados,<br>
     As click en un cuadro para ver sus menciones
 </div>
-
 <!-- CUADROS -->
 <div class="contenedor" id="cuadros"></div>
-
 <!-- VENTANA DE MENCIONES -->
 <div id="ventana">
     <div class="contenido">
         <h2 id="tituloVentana">Menciones</h2>
-
         <div id="listaMenciones"></div>
-
         <button class="cerrar" onclick="cerrarVentana()">
             Cerrar
         </button>
@@ -766,114 +649,73 @@ body {
 </div>
 <!-- JAVASCRIPT -->
 <script>
-
 // =====================================================
 // 1. CONFIGURACIÓN DE SUPABASE
 // =====================================================
-
 const SUPABASE_URL =
     "https://hedltgylzyqgwdggdaqh.supabase.co";
-
 const SUPABASE_KEY =
     "sb_publishable_ThIgh3kduDAvtiP-Fd5vcw_iXZIjJr4";
-
 let supabaseCliente = null;
-
 let datos = [];
-
 let adminActivo = false;
-
 let cargaDatosPromise = Promise.resolve();
-
 let eliminacionesEnCurso = new Set();
-
 let cuadrosEnCurso = new Set();
-
 window.idMencionActual = null;
-
-
 // =====================================================
 // 2. INICIAR LA PÁGINA
 // =====================================================
-
 document.addEventListener("DOMContentLoaded", function () {
     iniciarSupabase();
 });
-
-
 function iniciarSupabase() {
-
     supabaseCliente = window.supabase.createClient(
         SUPABASE_URL,
         SUPABASE_KEY
     );
-
     cargarDatos();
-
     revisarSesionAdmin();
-
     // Actualizar los datos cada 15 segundos.
     setInterval(function () {
         cargarDatos();
     }, 15000);
 }
-
-
 // =====================================================
 // 3. CARGAR LOS DATOS
 // =====================================================
-
 async function cargarDatos() {
-
     cargaDatosPromise = cargaDatosPromise.then(
         actualizarDatos,
         actualizarDatos
     );
-
     return cargaDatosPromise;
 }
-
-
 async function actualizarDatos() {
-
     try {
-
         const respuestaNombres = await supabaseCliente
             .from("nombres")
             .select("*")
             .order("created_at", {
                 ascending: false
             });
-
         if (respuestaNombres.error) {
             throw respuestaNombres.error;
         }
-
         const nombres = respuestaNombres.data || [];
-
         if (nombres.length === 0) {
-
             datos = [];
-
             mostrarCuadros();
-
             return;
         }
-
         const ids = nombres.map(function (item) {
             return item.id;
         });
-
         // CARGAR TODAS LAS MENCIONES POR GRUPOS DE 6
-
 let menciones = [];
-
 let desde = 0;
-
 const cantidadPorGrupo = 6;
-
 while (true) {
-
     const respuestaMenciones = await supabaseCliente
         .from("menciones")
         .select("*")
@@ -885,288 +727,167 @@ while (true) {
             desde,
             desde + cantidadPorGrupo - 1
         );
-
     if (respuestaMenciones.error) {
         throw respuestaMenciones.error;
     }
-
     const grupo = respuestaMenciones.data || [];
-
     menciones = menciones.concat(grupo);
-
     if (grupo.length < cantidadPorGrupo) {
         break;
     }
-
     desde += cantidadPorGrupo;
-
 };
-
         datos = nombres.map(function (item) {
-
             const mencionesDelNombre = menciones.filter(
                 function (mencion) {
                     return Number(mencion.nombre_id) ===
                         Number(item.id);
                 }
             );
-
             return {
                 id: item.id,
-
                 nombre: item.nombre,
-
                 veces: Number(item.veces || 0),
-
                 estrellas: Math.min(
                     5,
                     Number(item.veces || 0)
                 ),
-
                 created_at: item.created_at,
-
                 menciones: mencionesDelNombre
             };
-
         });
-
         mostrarCuadros();
-
     } catch (error) {
-
         console.error(
             "Error cargando los datos:",
             error
         );
-
     }
 }
-
-
 // =====================================================
 // 4. MOSTRAR LOS CUADROS
 // =====================================================
-
 function mostrarCuadros() {
-
     const contenedor = document.getElementById("cuadros");
-
     const descripcion = document.getElementById("descripcion");
-
     const buscador = document.getElementById("buscador");
-
     if (!contenedor) return;
-
     const busqueda = buscador.value
         .trim()
         .toLowerCase();
-
     contenedor.innerHTML = "";
-
     descripcion.style.display =
         busqueda !== "" ? "none" : "block";
-
-
     // Más menciones primero.
     // Si tienen igual cantidad, el más reciente primero.
-
     let lista = [...datos]
-
         // Ocultar cuadros que tienen cero estrellas.
         .filter(function (item) {
             return Number(item.veces) > 0;
         })
-
         .sort(function (a, b) {
-
             const diferencia =
                 Number(b.veces) - Number(a.veces);
-
             if (diferencia !== 0) {
                 return diferencia;
             }
-
             return new Date(b.created_at) -
                 new Date(a.created_at);
-
         });
-
-
     // Buscar por nombre.
-
     if (busqueda !== "") {
-
         lista = lista.filter(function (item) {
-
             return item.nombre
                 .toLowerCase()
                 .includes(busqueda);
-
         });
-
     } else {
-
         // Mostrar los últimos 30 cuadros.
-
         lista = lista.slice(0, 30);
-
     }
-
-
     lista.forEach(function (item) {
-
         const cuadro = document.createElement("div");
-
         cuadro.className = "cuadro";
-
    const nombre = document.createElement("div");
-
 nombre.className = "nombre";
-
 nombre.textContent = item.nombre.toUpperCase();
-
 nombre.style.fontWeight = "900";
 nombre.style.webkitTextStroke = "1.2px black";
 nombre.style.textShadow = "0.3px 0 black, -0.3px 0 black";
-
         if (window.matchMedia("(max-width: 600px)").matches) {
     nombre.style.fontSize = "23px";
 }
-
-
         const estrellas = document.createElement("div");
-
         estrellas.className = "estrellas";
-
-
         for (let i = 0; i < 5; i++) {
-
             const estrella = document.createElement("span");
-
             if (i < Number(item.veces)) {
-
                 estrella.className = "roja";
-
                 estrella.textContent = "★";
-
             } else {
-
                 estrella.className = "blanca";
-
                 estrella.textContent = "★";
-
             }
-
             estrellas.appendChild(estrella);
-
         }
         // MOSTRAR EL NÚMERO DE COMENTARIOS SI SUPERA 5
-
 if (Number(item.veces) > 5) {
-
     const contador = document.createElement("span");
-
     contador.textContent = " " + item.veces + "+";
-
     contador.style.fontSize = "20px";
-
     contador.style.color = "red";
-
     contador.style.fontWeight = "bold";
-
     estrellas.appendChild(contador);
-
 }
-
-
         cuadro.appendChild(nombre);
-
         cuadro.appendChild(estrellas);
-
-
         cuadro.addEventListener("click", function () {
-
             verMenciones(item.id);
-
         });
-
-
         contenedor.appendChild(cuadro);
-
     });
-
 }
-
-
 // =====================================================
 // 5. ABRIR Y CERRAR EL FORMULARIO
 // =====================================================
-
 function crearNombre() {
-
     document.getElementById("formularioCrear").style.display =
         "block";
-
 }
-
-
 function cerrarFormulario() {
-
     document.getElementById("formularioCrear").style.display =
         "none";
-
 }
-
-
 // =====================================================
 // 6. PUBLICAR UN NOMBRE Y UNA MENCIÓN
 // =====================================================
-
 async function publicarNombre() {
-
     const nombre = document
     .getElementById("nuevoNombre")
     .value
     .trim()
     .toUpperCase();
-
     const tipo = document
         .getElementById("tipoMascota")
         .value;
-
     const texto = document
         .getElementById("nuevaMencion")
         .value
         .trim();
-
     const ubicacion = document
         .getElementById("ubicacionMascota")
         .value;
-
     const boton = document.getElementById("botonEnviar");
-
     const mensaje = document.getElementById("mensajeEstado");
-
-
     if (!nombre || !tipo || !texto || !ubicacion) {
-
         mensaje.textContent =
             "Complete todos los campos.";
-
         return;
-
     }
-
-
     boton.disabled = true;
-
     boton.textContent = "ENVIANDO...";
-
     mensaje.textContent = "";
-
-
     try {
-
         const respuesta = await supabaseCliente.rpc(
             "publicar_mencion",
             {
@@ -1176,790 +897,425 @@ async function publicarNombre() {
                 p_texto: texto
             }
         );
-
         if (respuesta.error) {
             throw respuesta.error;
         }
-
-
         document.getElementById("nuevoNombre").value = "";
-
         document.getElementById("tipoMascota").value = "";
-
         document.getElementById("nuevaMencion").value = "";
-
         document.getElementById("ubicacionMascota").value = "";
-
-
         mensaje.textContent =
             "¡Publicado correctamente!";
-
-
         await cargarDatos();
-
-
         setTimeout(function () {
-
             cerrarFormulario();
-
             mensaje.textContent = "";
-
         }, 1500);
-
-
     } catch (error) {
-
         console.error(
             "Error publicando:",
             error
         );
-
         mensaje.textContent =
             "No se pudo publicar: " +
             (error.message || "Error desconocido");
-
     } finally {
-
         boton.disabled = false;
-
         boton.textContent = "Enviar";
-
     }
-
 }
-
-
 // =====================================================
 // 7. MOSTRAR LAS MENCIONES DE UN CUADRO
 // =====================================================
-
 // =====================================================
 // 7. MOSTRAR LAS MENCIONES DE UN CUADRO
 // =====================================================
-
 function verMenciones(id) {
-
     const item = datos.find(function (x) {
         return Number(x.id) === Number(id);
     });
-
     if (!item) {
         alert("No se encontraron los datos de este cuadro.");
         return;
     }
-
     window.idMencionActual = id;
-
     const ventana = document.getElementById("ventana");
     const titulo = document.getElementById("tituloVentana");
     const lista = document.getElementById("listaMenciones");
-
     titulo.textContent = item.nombre;
-
     lista.innerHTML = "";
-
-
     // =================================================
     // DETECTOR ÚNICO DE CLICS
     // =================================================
-
     lista.onclick = function(e) {
-
         const objetivo = e.target instanceof Element
             ? e.target
             : e.target.parentElement;
-
         const boton = objetivo.closest(
             ".boton-eliminar-mencion, .boton-eliminar, .boton-sesion"
         );
-
         if (!boton || !lista.contains(boton)) {
             return;
         }
-
         e.preventDefault();
-
-
         // ELIMINAR COMENTARIO
-
         if (boton.classList.contains("boton-eliminar-mencion")) {
-
             eliminarMencionAdmin(
                 boton.dataset.mencionId,
                 boton.dataset.nombreId,
                 boton
             );
-
             return;
         }
-
-
         // ELIMINAR CUADRO
-
         if (boton.classList.contains("boton-eliminar")) {
-
             eliminarCuadro(
                 boton.dataset.nombreId
             );
-
             return;
         }
-
-
         // CERRAR SESIÓN
-
         if (boton.classList.contains("boton-sesion")) {
-
             cerrarAdmin();
-
             return;
         }
-
     };
-
-
-```javascript
     // =================================================
     // MOSTRAR LOS COMENTARIOS
     // =================================================
-
     item.menciones.forEach(function(mencion) {
-
         const caja = document.createElement("div");
-
         caja.className = "mencion";
-
-
         const tipo = document.createElement("div");
-
         tipo.innerHTML =
-            '<span class="etiqueta-dato">Tipo de vehículo: </span>';
-
+            '<span class="etiqueta-dato">Tipo: </span>';
         const valorTipo = document.createElement("span");
-
         valorTipo.className = "valor-dato";
-
         valorTipo.textContent = mencion.tipo || "No indicado";
-
         tipo.appendChild(valorTipo);
-
-
         const ubicacion = document.createElement("div");
-
         ubicacion.innerHTML =
-            '<span class="etiqueta-dato">Disciplina: </span>';
-
+            '<span class="etiqueta-dato">Ubicación: </span>';
         const valorUbicacion = document.createElement("span");
-
         valorUbicacion.className = "valor-dato";
-
         valorUbicacion.textContent =
             mencion.ubicacion || "No indicada";
-
         ubicacion.appendChild(valorUbicacion);
-
-
         const texto = document.createElement("div");
-
         texto.innerHTML =
             '<span class="etiqueta-dato">Mensaje:</span>';
-
         const valorTexto = document.createElement("div");
-
         valorTexto.className = "valor-dato";
-
         valorTexto.textContent = mencion.texto || "";
-
         texto.appendChild(valorTexto);
-
-
         caja.appendChild(tipo);
-
         caja.appendChild(ubicacion);
-
         caja.appendChild(texto);
-
-
         // BOTÓN ELIMINAR COMENTARIO
-
         if (adminActivo) {
-
             const botonEliminar = document.createElement("button");
-
             botonEliminar.className = "boton-eliminar-mencion";
-
             botonEliminar.textContent = "ELIMINAR COMENTARIO";
-
             botonEliminar.dataset.mencionId = mencion.id;
-
             botonEliminar.dataset.nombreId = item.id;
-
             caja.appendChild(botonEliminar);
-
         }
-
         lista.appendChild(caja);
-
     });
-```
-
-
     // =================================================
     // BOTONES DE ADMINISTRADOR
     // =================================================
-
     if (adminActivo) {
-
         const botonEliminarCuadro =
             document.createElement("button");
-
         botonEliminarCuadro.className = "boton-eliminar";
-
         botonEliminarCuadro.textContent = "ELIMINAR CUADRO";
-
         botonEliminarCuadro.dataset.nombreId = item.id;
-
         lista.appendChild(botonEliminarCuadro);
-
-
         const botonSesion =
             document.createElement("button");
-
         botonSesion.className = "boton-sesion";
-
         botonSesion.textContent =
             "Cerrar sesión de administrador";
-
         lista.appendChild(botonSesion);
-
     }
-
-
     ventana.style.display = "block";
-
 }
-
 // =====================================================
 // 8. CERRAR LA VENTANA DE MENCIONES
 // =====================================================
-
 function cerrarVentana() {
-
     document.getElementById("ventana").style.display =
         "none";
-
     window.idMencionActual = null;
-
 }
-
-
 // =====================================================
 // 9. ABRIR EL PANEL DE ADMINISTRACIÓN
 // =====================================================
-
 function abrirAdmin() {
-
     document.getElementById("panelAdmin").style.display =
         "block";
-
     document.getElementById("mensajeAdmin").textContent =
         "";
-
 }
-
-
 // =====================================================
 // 10. COMPROBAR SI EL USUARIO ES ADMINISTRADOR
 // =====================================================
-
 async function verificarAdmin() {
-
     const respuesta = await supabaseCliente.rpc(
         "es_administrador"
     );
-
     if (respuesta.error) {
-
         throw respuesta.error;
-
     }
-
     return respuesta.data === true;
-
 }
-
-
 // =====================================================
 // 11. REVISAR SI YA EXISTE UNA SESIÓN
 // =====================================================
-
 async function revisarSesionAdmin() {
-
     try {
-
         const respuesta = await supabaseCliente.auth.getSession();
-
         if (respuesta.error) {
             throw respuesta.error;
         }
-
         const sesion = respuesta.data.session;
-
         if (!sesion) {
-
             adminActivo = false;
-
             return;
-
         }
-
-
         adminActivo = await verificarAdmin();
-
-
         if (adminActivo && window.idMencionActual !== null) {
-
             verMenciones(window.idMencionActual);
-
         }
-
     } catch (error) {
-
         console.error(
             "Error revisando sesión:",
             error
         );
-
         adminActivo = false;
-
     }
-
 }
-
-
 // =====================================================
 // 12. INICIAR SESIÓN DE ADMINISTRADOR
 // =====================================================
-
 async function iniciarSesionAdmin() {
-
     const email = document
         .getElementById("adminEmail")
         .value
         .trim();
-
     const password = document
         .getElementById("adminPassword")
         .value;
-
     const mensaje = document.getElementById("mensajeAdmin");
-
-
     if (!email || !password) {
-
         mensaje.textContent =
             "Escriba el correo y la contraseña.";
-
         return;
-
     }
-
-
     mensaje.textContent = "Verificando...";
-
-
     try {
-
         const respuesta = await supabaseCliente.auth
             .signInWithPassword({
-
                 email: email,
-
                 password: password
-
             });
-
-
         if (respuesta.error) {
             throw respuesta.error;
         }
-
-
         const autorizado = await verificarAdmin();
-
-
         if (!autorizado) {
-
             adminActivo = false;
-
             await supabaseCliente.auth.signOut();
-
             throw new Error(
                 "Esta cuenta no tiene permisos de administrador."
             );
-
         }
-
-
         adminActivo = true;
-
         document.getElementById("panelAdmin").style.display =
             "none";
-
         document.getElementById("adminPassword").value = "";
-
         mensaje.textContent = "";
-
-
         // Actualizar los botones si hay una ventana abierta.
-
         if (window.idMencionActual !== null) {
-
             verMenciones(window.idMencionActual);
-
         }
-
-
     } catch (error) {
-
         console.error(
             "Error iniciando sesión:",
             error
         );
-
         mensaje.textContent =
             error.message || "No se pudo iniciar sesión.";
-
     }
-
 }
-
-
 // =====================================================
 // 13. CERRAR SESIÓN DE ADMINISTRADOR
 // =====================================================
-
 async function cerrarAdmin() {
-
     try {
-
         await supabaseCliente.auth.signOut();
-
     } catch (error) {
-
         console.error(
             "Error cerrando sesión:",
             error
         );
-
     }
-
-
     adminActivo = false;
-
     document.getElementById("panelAdmin").style.display =
         "none";
-
-
     // Actualizar la ventana para quitar los botones de administrador.
-
     if (window.idMencionActual !== null) {
-
         verMenciones(window.idMencionActual);
-
     }
-
 }
-
-
 // =====================================================
 // 14. ELIMINAR UN COMENTARIO
 // =====================================================
-
 async function eliminarMencionAdmin(
     mencionId,
     nombreId,
     boton
 ) {
-
     const idUnico = String(mencionId);
-
-
     if (!supabaseCliente) {
-
         alert("No hay conexión con el servidor.");
-
         return;
-
     }
-
-
     if (!adminActivo) {
-
         alert("Debe iniciar sesión como administrador.");
-
         return;
-
     }
-
-
     // Evitar que se elimine dos veces el mismo comentario.
-
     if (eliminacionesEnCurso.has(idUnico)) {
-
         return;
-
     }
-
-
     // Confirmar antes de bloquear el botón.
-
     if (!confirm(
         "¿Está seguro de eliminar solamente este comentario?"
     )) {
-
         return;
-
     }
-
-
     eliminacionesEnCurso.add(idUnico);
-
-
     if (boton) {
-
         boton.disabled = true;
-
         boton.textContent = "ELIMINANDO...";
-
     }
-
-
     try {
-
         // Verificar nuevamente los permisos.
-
         const autorizado = await verificarAdmin();
-
-
         if (!autorizado) {
-
             adminActivo = false;
-
             throw new Error(
                 "Su sesión no tiene permisos de administrador."
             );
-
         }
-
-
         // Ejecutar la función de Supabase.
-
         const respuesta = await supabaseCliente.rpc(
             "eliminar_mencion_admin",
             {
                 p_mencion_id: mencionId
             }
         );
-
-
         if (respuesta.error) {
-
             throw respuesta.error;
-
         }
-
-
         // Volver a cargar los datos actualizados.
-
         await cargarDatos();
-
-
         // Comprobar si el cuadro todavía existe.
-
         const itemActualizado = datos.find(function (x) {
-
             return Number(x.id) === Number(nombreId);
-
         });
-
-
         if (itemActualizado) {
-
             verMenciones(nombreId);
-
         } else {
-
             cerrarVentana();
-
         }
-
-
         alert("Comentario eliminado correctamente.");
-
-
     } catch (error) {
-
         console.error(
             "Error eliminando comentario:",
             error
         );
-
-
         alert(
             "No se pudo eliminar el comentario.\n\n" +
             (error.message || "Error desconocido")
         );
-
-
     } finally {
-
         // Liberar el bloqueo para permitir
         // eliminar otros comentarios.
-
         eliminacionesEnCurso.delete(idUnico);
-
-
         if (boton && boton.isConnected) {
-
             boton.disabled = false;
-
             boton.textContent = "ELIMINAR COMENTARIO";
-
         }
-
     }
-
 }
-
-
 // =====================================================
 // 15. ELIMINAR UN CUADRO COMPLETO
 // =====================================================
-
 async function eliminarCuadro(id) {
-
     const idUnico = String(id);
-
-
     if (!supabaseCliente) {
-
         alert("No hay conexión con el servidor.");
-
         return;
-
     }
-
-
     if (!adminActivo) {
-
         alert("Debe iniciar sesión como administrador.");
-
         return;
-
     }
-
-
     // Evitar eliminaciones dobles.
-
     if (cuadrosEnCurso.has(idUnico)) {
-
         return;
-
     }
-
-
     if (!confirm(
         "¿Está seguro de eliminar este cuadro y sus menciones?"
     )) {
-
         return;
-
     }
-
-
     cuadrosEnCurso.add(idUnico);
-
-
     try {
-
         // Comprobar los permisos del administrador.
-
         const autorizado = await verificarAdmin();
-
-
         if (!autorizado) {
-
             adminActivo = false;
-
             throw new Error(
                 "Su sesión no tiene permisos de administrador."
             );
-
         }
-
-
         // Eliminar el cuadro mediante Supabase.
-
         const respuesta = await supabaseCliente.rpc(
             "eliminar_nombre_admin",
             {
                 p_nombre_id: id
             }
         );
-
-
         if (respuesta.error) {
-
             throw respuesta.error;
-
         }
-
-
         // Cerrar la ventana.
-
         cerrarVentana();
-
-
         // Actualizar los datos de la página.
-
         await cargarDatos();
-
-
         alert("Cuadro eliminado correctamente.");
-
-
     } catch (error) {
-
         console.error(
             "Error eliminando cuadro:",
             error
         );
-
-
         alert(
             "No se pudo eliminar el cuadro.\n\n" +
             (error.message || "Error desconocido")
         );
-
-
     } finally {
-
         // Liberar el bloqueo para permitir
         // eliminar otros cuadros.
-
         cuadrosEnCurso.delete(idUnico);
-
     }
-
 }
-
-
 // =====================================================
 // 16. FIN DEL JAVASCRIPT
 // =====================================================
-
 </script>
-
 </body>
 </html>
