@@ -1007,11 +1007,15 @@ function mostrarCuadros() {
 
         cuadro.className = "cuadro";
 
-        const nombre = document.createElement("div");
+   const nombre = document.createElement("div");
 
-        nombre.className = "nombre";
+nombre.className = "nombre";
 
-        nombre.textContent = item.nombre.toUpperCase();
+nombre.textContent = item.nombre.toUpperCase();
+
+nombre.style.fontWeight = "900";
+
+nombre.style.webkitTextStroke = "0.8px black";
 
 
         const estrellas = document.createElement("div");
