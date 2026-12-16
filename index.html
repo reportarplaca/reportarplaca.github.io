@@ -759,10 +759,8 @@ let datos = [];
 
 let adminActivo = false;
 
-/* Control de cargas para evitar que se pierdan actualizaciones */
 let cargaDatosPromise = Promise.resolve();
 
-/* Evita iniciar dos veces la eliminación del mismo comentario */
 let eliminacionesEnCurso = new Set();
 
 window.idMencionActual = null;
@@ -805,7 +803,6 @@ function iniciarSupabase() {
 
 /* =====================================
    CARGAR DATOS
-   CORREGIDO: LAS CARGAS SE HACEN EN ORDEN
 ===================================== */
 
 function cargarDatos() {
@@ -901,12 +898,6 @@ function cargarDatos() {
 
     };
 
-    /*
-       Cada actualización espera a que termine la anterior.
-       Así una actualización automática no bloquea la
-       actualización que ocurre después de eliminar.
-    */
-
     cargaDatosPromise = cargaDatosPromise.then(
         actualizarDatos,
         actualizarDatos
@@ -919,6 +910,7 @@ function cargarDatos() {
 
 /* =====================================
    MOSTRAR CUADROS
+   CORREGIDO: OCULTAR CUADROS CON CERO ESTRELLAS
 ===================================== */
 
 function mostrarCuadros() {
@@ -936,19 +928,29 @@ function mostrarCuadros() {
     descripcion.style.display =
         busqueda !== "" ? "none" : "block";
 
-    let lista = [...datos].sort((a, b) => {
+    /*
+       IMPORTANTE:
+       Los cuadros que tienen cero estrellas rojas
+       no se muestran en la página.
+    */
 
-        const diferencia =
-            Number(b.veces) - Number(a.veces);
+    let lista = [...datos]
 
-        if (diferencia !== 0) {
-            return diferencia;
-        }
+        .filter(item => Number(item.veces) > 0)
 
-        return new Date(b.created_at || 0) -
-               new Date(a.created_at || 0);
+        .sort((a, b) => {
 
-    });
+            const diferencia =
+                Number(b.veces) - Number(a.veces);
+
+            if (diferencia !== 0) {
+                return diferencia;
+            }
+
+            return new Date(b.created_at || 0) -
+                   new Date(a.created_at || 0);
+
+        });
 
     if (busqueda !== "") {
 
@@ -1511,7 +1513,6 @@ async function iniciarSesionAdmin() {
 
 /* =====================================
    ELIMINAR COMENTARIO INDIVIDUAL
-   CORREGIDO
 ===================================== */
 
 async function eliminarMencionAdmin(
@@ -1521,8 +1522,6 @@ async function eliminarMencionAdmin(
 ) {
 
     const idUnico = String(mencionId);
-
-    /* Evitar doble eliminación del mismo comentario */
 
     if (eliminacionesEnCurso.has(idUnico)) {
         return;
@@ -1548,8 +1547,6 @@ async function eliminarMencionAdmin(
 
     try {
 
-        /* Verificar permisos */
-
         const autorizado = await verificarAdmin();
 
         if (!autorizado) {
@@ -1562,8 +1559,6 @@ async function eliminarMencionAdmin(
 
         }
 
-        /* Confirmar eliminación */
-
         if (!confirm(
             "¿Está seguro de eliminar solamente este comentario?"
         )) {
@@ -1571,8 +1566,6 @@ async function eliminarMencionAdmin(
             return;
 
         }
-
-        /* Eliminar en Supabase */
 
         const respuesta = await supabaseCliente.rpc(
             "eliminar_mencion_admin",
@@ -1587,15 +1580,7 @@ async function eliminarMencionAdmin(
 
         }
 
-        /*
-           Esperar la actualización completa de los datos.
-           La nueva carga queda detrás de cualquier carga
-           automática que ya estuviera en marcha.
-        */
-
         await cargarDatos();
-
-        /* Actualizar la ventana con los datos nuevos */
 
         verMenciones(nombreId);
 
@@ -1614,8 +1599,6 @@ async function eliminarMencionAdmin(
         );
 
     } finally {
-
-        /* Liberar el bloqueo para permitir otras eliminaciones */
 
         eliminacionesEnCurso.delete(idUnico);
 
