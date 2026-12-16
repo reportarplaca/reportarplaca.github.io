@@ -1167,37 +1167,88 @@ async function publicarNombre() {
 function verMenciones(id) {
 
     const item = datos.find(function (x) {
-
         return Number(x.id) === Number(id);
-
     });
 
-
     if (!item) {
-
         alert("No se encontraron los datos de este cuadro.");
-
         return;
-
     }
-
 
     window.idMencionActual = id;
 
-
     const ventana = document.getElementById("ventana");
-
     const titulo = document.getElementById("tituloVentana");
-
     const lista = document.getElementById("listaMenciones");
-
 
     titulo.textContent = item.nombre;
 
     lista.innerHTML = "";
 
 
-    // Mostrar cada comentario.
+    // =================================================
+    // DETECTOR DE CLICS PARA LOS BOTONES DE ADMINISTRAR
+    // Se configura una sola vez.
+    // =================================================
+
+    if (!lista.dataset.eventosConfigurados) {
+
+        lista.dataset.eventosConfigurados = "true";
+
+        lista.addEventListener("click", function(e) {
+
+            const boton = e.target.closest(
+                ".boton-eliminar-mencion, .boton-eliminar, .boton-sesion"
+            );
+
+            if (!boton || !lista.contains(boton)) {
+                return;
+            }
+
+
+            // ELIMINAR COMENTARIO
+
+            if (boton.classList.contains("boton-eliminar-mencion")) {
+
+                eliminarMencionAdmin(
+                    boton.dataset.mencionId,
+                    boton.dataset.nombreId,
+                    boton
+                );
+
+                return;
+            }
+
+
+            // ELIMINAR CUADRO
+
+            if (boton.classList.contains("boton-eliminar")) {
+
+                eliminarCuadro(
+                    boton.dataset.nombreId
+                );
+
+                return;
+            }
+
+
+            // CERRAR SESIÓN
+
+            if (boton.classList.contains("boton-sesion")) {
+
+                cerrarAdmin();
+
+                return;
+            }
+
+        });
+
+    }
+
+
+    // =================================================
+    // MOSTRAR LOS COMENTARIOS
+    // =================================================
 
     item.menciones.forEach(function (mencion) {
 
@@ -1256,8 +1307,7 @@ function verMenciones(id) {
         caja.appendChild(texto);
 
 
-        // Botón para que el administrador elimine
-        // solamente este comentario.
+        // BOTÓN PARA ELIMINAR COMENTARIO
 
         if (adminActivo) {
 
@@ -1269,20 +1319,9 @@ function verMenciones(id) {
             botonEliminar.textContent =
                 "ELIMINAR COMENTARIO";
 
+            botonEliminar.dataset.mencionId = mencion.id;
 
-            botonEliminar.addEventListener(
-                "click",
-                function () {
-
-                    eliminarMencionAdmin(
-                        mencion.id,
-                        item.id,
-                        botonEliminar
-                    );
-
-                }
-            );
-
+            botonEliminar.dataset.nombreId = item.id;
 
             caja.appendChild(botonEliminar);
 
@@ -1294,7 +1333,9 @@ function verMenciones(id) {
     });
 
 
-    // Botones exclusivos del administrador.
+    // =================================================
+    // BOTONES DEL ADMINISTRADOR
+    // =================================================
 
     if (adminActivo) {
 
@@ -1307,11 +1348,7 @@ function verMenciones(id) {
         botonEliminarCuadro.textContent =
             "ELIMINAR CUADRO";
 
-        botonEliminarCuadro.onclick = function () {
-
-            eliminarCuadro(item.id);
-
-        };
+        botonEliminarCuadro.dataset.nombreId = item.id;
 
         lista.appendChild(botonEliminarCuadro);
 
@@ -1324,12 +1361,6 @@ function verMenciones(id) {
 
         botonSesion.textContent =
             "Cerrar sesión de administrador";
-
-        botonSesion.onclick = function () {
-
-            cerrarAdmin();
-
-        };
 
         lista.appendChild(botonSesion);
 
