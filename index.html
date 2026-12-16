@@ -1,5 +1,5 @@
-
 <!DOCTYPE html>
+
 <html lang="es">
 
 <head>
@@ -485,6 +485,7 @@ body {
     }
 }
 </style>
+
 </head>
 
 <body>
@@ -493,13 +494,13 @@ body {
 
 <div class="carretera" id="carretera">
 
-    <div class="crear" onclick="crearNombre()">
-        <div class="titulo">Crear nombre:</div>
-        <div class="subtitulo">
-            su mencion aparecera<br>
-            en esta pagina principal
-        </div>
+<div class="crear" onclick="crearNombre()">
+    <div class="titulo">Crear nombre:</div>
+    <div class="subtitulo">
+        su mencion aparecera<br>
+        en esta pagina principal
     </div>
+</div>
 
 </div>
 
@@ -507,80 +508,80 @@ body {
 
 <div id="formularioCrear">
 
-    <div class="formulario-contenido">
+<div class="formulario-contenido">
 
-        <div class="encabezado-formulario">
+    <div class="encabezado-formulario">
 
-            <div class="texto-encabezado">
-                comenta tipo de mascota perdida<br>
-                y revisamos que sucede y ayudamos<br>
-                a buscar
-            </div>
-
-            <div class="imagen-gato">🐱</div>
-
+        <div class="texto-encabezado">
+            comenta tipo de mascota perdida<br>
+            y revisamos que sucede y ayudamos<br>
+            a buscar
         </div>
 
-        <div class="fila-nombre">
+        <div class="imagen-gato">🐱</div>
 
-            <label for="nuevoNombre">Nombre:</label>
+    </div>
 
-            <input type="text" id="nuevoNombre" placeholder="Nombre">
+    <div class="fila-nombre">
 
-            <select class="selector-mascota" id="tipoMascota">
-                <option value="">Tipo de mascota</option>
-                <option value="Gato">Gato</option>
-                <option value="Perro">Perro</option>
-                <option value="Ave">Ave</option>
-                <option value="Conejo">Conejo</option>
-                <option value="Otro">Otro</option>
+        <label for="nuevoNombre">Nombre:</label>
+
+        <input type="text" id="nuevoNombre" placeholder="Nombre">
+
+        <select class="selector-mascota" id="tipoMascota">
+            <option value="">Tipo de mascota</option>
+            <option value="Gato">Gato</option>
+            <option value="Perro">Perro</option>
+            <option value="Ave">Ave</option>
+            <option value="Conejo">Conejo</option>
+            <option value="Otro">Otro</option>
+        </select>
+
+    </div>
+
+    <textarea id="nuevaMencion"
+        placeholder="Escriba su mensaje aquí..."></textarea>
+
+    <div class="parte-inferior">
+
+        <div class="selector-ubicacion">
+
+            <select id="ubicacionMascota">
+                <option value="">Seleccione una opción</option>
+                <option value="Perdido ciudad">Perdido ciudad</option>
+                <option value="Perdido Campo">Perdido Campo</option>
+                <option value="Cerca de casa">Cerca de casa</option>
+                <option value="Desconocido">Desconocido</option>
             </select>
 
         </div>
 
-        <textarea id="nuevaMencion"
-            placeholder="Escriba su mensaje aquí..."></textarea>
-
-        <div class="parte-inferior">
-
-            <div class="selector-ubicacion">
-
-                <select id="ubicacionMascota">
-                    <option value="">Seleccione una opción</option>
-                    <option value="Perdido ciudad">Perdido ciudad</option>
-                    <option value="Perdido Campo">Perdido Campo</option>
-                    <option value="Cerca de casa">Cerca de casa</option>
-                    <option value="Desconocido">Desconocido</option>
-                </select>
-
-            </div>
-
-            <div class="texto-ayuda">
-                si encontramos su mascota nos tiene que decir gracias
-            </div>
-
-        </div>
-
-        <div class="zona-envio">
-
-            <div class="botones-envio">
-
-                <button class="boton-enviar" id="botonEnviar"
-                    onclick="publicarNombre()">
-                    Enviar
-                </button>
-
-                <button class="boton-cancelar" onclick="cerrarFormulario()">
-                    Cancelar
-                </button>
-
-            </div>
-
-            <div class="mensaje-estado" id="mensajeEstado"></div>
-
+        <div class="texto-ayuda">
+            si encontramos su mascota nos tiene que decir gracias
         </div>
 
     </div>
+
+    <div class="zona-envio">
+
+        <div class="botones-envio">
+
+            <button class="boton-enviar" id="botonEnviar"
+                onclick="publicarNombre()">
+                Enviar
+            </button>
+
+            <button class="boton-cancelar" onclick="cerrarFormulario()">
+                Cancelar
+            </button>
+
+        </div>
+
+        <div class="mensaje-estado" id="mensajeEstado"></div>
+
+    </div>
+
+</div>
 
 </div>
 
@@ -588,9 +589,9 @@ body {
 
 <div class="busqueda">
 
-    <input type="text" id="buscador"
-        placeholder="Buscar Gato"
-        oninput="mostrarCuadros()">
+<input type="text" id="buscador"
+    placeholder="Buscar Gato"
+    oninput="mostrarCuadros()">
 
 </div>
 
@@ -609,17 +610,17 @@ body {
 
 <div id="ventana">
 
-    <div class="contenido">
+<div class="contenido">
 
-        <h2 id="tituloVentana">Menciones</h2>
+    <h2 id="tituloVentana">Menciones</h2>
 
-        <div id="listaMenciones"></div>
+    <div id="listaMenciones"></div>
 
-        <button class="cerrar" onclick="cerrarVentana()">
-            Cerrar
-        </button>
+    <button class="cerrar" onclick="cerrarVentana()">
+        Cerrar
+    </button>
 
-    </div>
+</div>
 
 </div>
 
@@ -627,368 +628,6 @@ body {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
+<script>  /* CONEXIÓN CON SUPABASE */  const SUPABASE_URL = "https://hedltgylzyqgwdggdaqh.supabase.co";  const SUPABASE_KEY = "sb_publishable_ThIgh3kduDAvtiP-Fd5vcw_iXZIjJr4";  const supabase = window.supabase.createClient(     SUPABASE_URL,     SUPABASE_KEY );  /* DATOS */  let datos = []; let cargando = false;   /* CARGAR DATOS DE LA BASE DE DATOS */  async function cargarDatos() {      try {          const { data, error } = await supabase             .from("nombres")             .select(`                 id,                 nombre,                 veces,                 created_at,                 menciones (                     id,                     tipo,                     ubicacion,                     texto,                     created_at                 )             `)             .order("created_at", { ascending: false });          if (error) {             throw error;         }          datos = (data || []).map(item => {              const menciones = (item.menciones || [])                 .sort((a, b) =>                     new Date(a.created_at) - new Date(b.created_at)                 );              const veces = Number(item.veces) || menciones.length || 1;              return {                 id: item.id,                 nombre: item.nombre,                 menciones: menciones,                 veces: veces,                 estrellas: Math.min(5, veces),                 created_at: item.created_at             };          });          mostrarCuadros();      } catch (error) {          console.error("Error al cargar datos:", error);          document.getElementById("cuadros").innerHTML =             "<p>No se pudieron cargar las publicaciones. Intente actualizar la página.</p>";      }  }   /* MOSTRAR CUADROS */  function mostrarCuadros() {      const contenedor = document.getElementById("cuadros");     const buscador = document.getElementById("buscador");     const descripcion = document.getElementById("descripcion");      const busqueda = buscador.value.toLowerCase().trim();      contenedor.innerHTML = "";      descripcion.style.display =         busqueda !== "" ? "none" : "block";      let lista = [...datos].sort((a, b) => {          if (b.veces !== a.veces) {             return b.veces - a.veces;         }          return new Date(b.created_at) - new Date(a.created_at);      });      if (busqueda !== "") {          lista = lista.filter(item =>             item.nombre.toLowerCase().includes(busqueda)         );      } else {          lista = lista.slice(0, 30);      }      lista.forEach(item => {          let cuadro = document.createElement("div");         cuadro.className = "cuadro";          let nombre = document.createElement("div");         nombre.className = "nombre";         nombre.textContent = item.nombre;          let estrellas = document.createElement("div");         estrellas.className = "estrellas";          for (let i = 1; i <= 5; i++) {              let estrella = document.createElement("span");              estrella.innerHTML = "&#9733;";              if (i <= item.estrellas) {                  estrella.className = "roja";                  if (item.veces > 5) {                      let oscurecimiento =                         Math.min(1, (item.veces - 5) / 10);                      let rojo =                         Math.round(255 * (1 - oscurecimiento));                      estrella.style.color =                         "rgb(" + rojo + ", 0, 0)";                  }              } else {                  estrella.className = "blanca";              }              estrellas.appendChild(estrella);          }          cuadro.appendChild(nombre);         cuadro.appendChild(estrellas);          cuadro.onclick = function() {             verMenciones(item.id);         };          contenedor.appendChild(cuadro);      });  }   /* ABRIR FORMULARIO */  function crearNombre() {      document.getElementById("nuevoNombre").value = "";     document.getElementById("nuevaMencion").value = "";     document.getElementById("tipoMascota").value = "";     document.getElementById("ubicacionMascota").value = "";     document.getElementById("mensajeEstado").textContent = "";      document.getElementById("formularioCrear").style.display = "block";  }   /* PUBLICAR NOMBRE Y MENCIÓN */  async function publicarNombre() {      if (cargando) return;      let nombre =         document.getElementById("nuevoNombre").value.trim();      let texto1 =         document.getElementById("nuevaMencion").value.trim();      let tipo =         document.getElementById("tipoMascota").value;      let ubicacion =         document.getElementById("ubicacionMascota").value;      const mensaje =         document.getElementById("mensajeEstado");      const boton =         document.getElementById("botonEnviar");      if (!nombre || !texto1) {         alert("Escriba el nombre y la primera mención.");         return;     }      if (!tipo) {         alert("Seleccione el tipo de mascota.");         return;     }      if (!ubicacion) {         alert("Seleccione dónde se perdió la mascota.");         return;     }      if (nombre.length > 100 || texto1.length > 2000) {         alert("El nombre o el mensaje es demasiado largo.");         return;     }      cargando = true;     boton.disabled = true;     boton.textContent = "Enviando...";     mensaje.textContent = "Guardando publicación...";      try {          const { error } = await supabase.rpc(             "publicar_mencion",             {                 p_nombre: nombre,                 p_tipo: tipo,                 p_ubicacion: ubicacion,                 p_texto: texto1             }         );          if (error) {             throw error;         }          alert("Su nombre y mención fueron publicados correctamente.");          document.getElementById("buscador").value = "";          cerrarFormulario();          await cargarDatos();      } catch (error) {          console.error("Error al publicar:", error);          mensaje.textContent =             "No se pudo publicar. Intente nuevamente.";          alert(             "No se pudo guardar la publicación. Revise su conexión e intente otra vez."         );      } finally {          cargando = false;         boton.disabled = false;         boton.textContent = "Enviar";      }  }   /* CERRAR FORMULARIO */  function cerrarFormulario() {      document.getElementById("formularioCrear").style.display = "none";  }   /* MOSTRAR MENCIONES */  function verMenciones(id) {      let item = datos.find(x => x.id === id);      if (!item) return;      document.getElementById("tituloVentana").textContent =         "Menciones de: " + item.nombre;      let lista = document.getElementById("listaMenciones");      lista.innerHTML = "";      item.menciones.forEach((mencion, indice) => {          let titulo = document.createElement("div");         titulo.className = "titulo-perdido";         titulo.textContent = "PERDIDO " + (indice + 1);          let div = document.createElement("div");         div.className = "mencion";          let filaTipo = document.createElement("div");          let etiquetaTipo = document.createElement("span");         etiquetaTipo.className = "etiqueta-dato";         etiquetaTipo.textContent = "Tipo de mascota: ";          let valorTipo = document.createElement("span");         valorTipo.className = "valor-dato";         valorTipo.textContent = mencion.tipo || "";          filaTipo.appendChild(etiquetaTipo);         filaTipo.appendChild(valorTipo);          let filaUbicacion = document.createElement("div");          let etiquetaUbicacion = document.createElement("span");         etiquetaUbicacion.className = "etiqueta-dato";         etiquetaUbicacion.textContent = "Ubicación: ";          let valorUbicacion = document.createElement("span");         valorUbicacion.className = "valor-dato";         valorUbicacion.textContent = mencion.ubicacion || "";          filaUbicacion.appendChild(etiquetaUbicacion);         filaUbicacion.appendChild(valorUbicacion);          let texto = document.createElement("div");         texto.textContent = mencion.texto || "";          div.appendChild(filaTipo);         div.appendChild(filaUbicacion);         div.appendChild(texto);          lista.appendChild(titulo);         lista.appendChild(div);      });      document.getElementById("ventana").style.display = "block";  }   /* CERRAR VENTANA */  function cerrarVentana() {      document.getElementById("ventana").style.display = "none";  }   /* INICIAR PÁGINA */  cargarDatos();  setInterval(cargarDatos, 15000);  </script>
 
-/* CONEXIÓN CON SUPABASE */
-
-const SUPABASE_URL = "https://hedltgylzyqgwdggdaqh.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_ThIgh3kduDAvtiP-Fd5vcw_iXZIjJr4";
-
-const supabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-/* DATOS */
-
-let datos = [];
-let cargando = false;
-
-
-/* CARGAR DATOS DE LA BASE DE DATOS */
-
-async function cargarDatos() {
-
-    try {
-
-        const { data, error } = await supabase
-            .from("nombres")
-            .select(`
-                id,
-                nombre,
-                veces,
-                created_at,
-                menciones (
-                    id,
-                    tipo,
-                    ubicacion,
-                    texto,
-                    created_at
-                )
-            `)
-            .order("created_at", { ascending: false });
-
-        if (error) {
-            throw error;
-        }
-
-        datos = (data || []).map(item => {
-
-            const menciones = (item.menciones || [])
-                .sort((a, b) =>
-                    new Date(a.created_at) - new Date(b.created_at)
-                );
-
-            const veces = Number(item.veces) || menciones.length || 1;
-
-            return {
-                id: item.id,
-                nombre: item.nombre,
-                menciones: menciones,
-                veces: veces,
-                estrellas: Math.min(5, veces),
-                created_at: item.created_at
-            };
-
-        });
-
-        mostrarCuadros();
-
-    } catch (error) {
-
-        console.error("Error al cargar datos:", error);
-
-        document.getElementById("cuadros").innerHTML =
-            "<p>No se pudieron cargar las publicaciones. Intente actualizar la página.</p>";
-
-    }
-
-}
-
-
-/* MOSTRAR CUADROS */
-
-function mostrarCuadros() {
-
-    const contenedor = document.getElementById("cuadros");
-    const buscador = document.getElementById("buscador");
-    const descripcion = document.getElementById("descripcion");
-
-    const busqueda = buscador.value.toLowerCase().trim();
-
-    contenedor.innerHTML = "";
-
-    descripcion.style.display =
-        busqueda !== "" ? "none" : "block";
-
-    let lista = [...datos].sort((a, b) => {
-
-        if (b.veces !== a.veces) {
-            return b.veces - a.veces;
-        }
-
-        return new Date(b.created_at) - new Date(a.created_at);
-
-    });
-
-    if (busqueda !== "") {
-
-        lista = lista.filter(item =>
-            item.nombre.toLowerCase().includes(busqueda)
-        );
-
-    } else {
-
-        lista = lista.slice(0, 30);
-
-    }
-
-    lista.forEach(item => {
-
-        let cuadro = document.createElement("div");
-        cuadro.className = "cuadro";
-
-        let nombre = document.createElement("div");
-        nombre.className = "nombre";
-        nombre.textContent = item.nombre;
-
-        let estrellas = document.createElement("div");
-        estrellas.className = "estrellas";
-
-        for (let i = 1; i <= 5; i++) {
-
-            let estrella = document.createElement("span");
-
-            estrella.innerHTML = "&#9733;";
-
-            if (i <= item.estrellas) {
-
-                estrella.className = "roja";
-
-                if (item.veces > 5) {
-
-                    let oscurecimiento =
-                        Math.min(1, (item.veces - 5) / 10);
-
-                    let rojo =
-                        Math.round(255 * (1 - oscurecimiento));
-
-                    estrella.style.color =
-                        "rgb(" + rojo + ", 0, 0)";
-
-                }
-
-            } else {
-
-                estrella.className = "blanca";
-
-            }
-
-            estrellas.appendChild(estrella);
-
-        }
-
-        cuadro.appendChild(nombre);
-        cuadro.appendChild(estrellas);
-
-        cuadro.onclick = function() {
-            verMenciones(item.id);
-        };
-
-        contenedor.appendChild(cuadro);
-
-    });
-
-}
-
-
-/* ABRIR FORMULARIO */
-
-function crearNombre() {
-
-    document.getElementById("nuevoNombre").value = "";
-    document.getElementById("nuevaMencion").value = "";
-    document.getElementById("tipoMascota").value = "";
-    document.getElementById("ubicacionMascota").value = "";
-    document.getElementById("mensajeEstado").textContent = "";
-
-    document.getElementById("formularioCrear").style.display = "block";
-
-}
-
-
-/* PUBLICAR NOMBRE Y MENCIÓN */
-
-async function publicarNombre() {
-
-    if (cargando) return;
-
-    let nombre =
-        document.getElementById("nuevoNombre").value.trim();
-
-    let texto1 =
-        document.getElementById("nuevaMencion").value.trim();
-
-    let tipo =
-        document.getElementById("tipoMascota").value;
-
-    let ubicacion =
-        document.getElementById("ubicacionMascota").value;
-
-    const mensaje =
-        document.getElementById("mensajeEstado");
-
-    const boton =
-        document.getElementById("botonEnviar");
-
-    if (!nombre || !texto1) {
-        alert("Escriba el nombre y la primera mención.");
-        return;
-    }
-
-    if (!tipo) {
-        alert("Seleccione el tipo de mascota.");
-        return;
-    }
-
-    if (!ubicacion) {
-        alert("Seleccione dónde se perdió la mascota.");
-        return;
-    }
-
-    if (nombre.length > 100 || texto1.length > 2000) {
-        alert("El nombre o el mensaje es demasiado largo.");
-        return;
-    }
-
-    cargando = true;
-    boton.disabled = true;
-    boton.textContent = "Enviando...";
-    mensaje.textContent = "Guardando publicación...";
-
-    try {
-
-        const { error } = await supabase.rpc(
-            "publicar_mencion",
-            {
-                p_nombre: nombre,
-                p_tipo: tipo,
-                p_ubicacion: ubicacion,
-                p_texto: texto1
-            }
-        );
-
-        if (error) {
-            throw error;
-        }
-
-        alert("Su nombre y mención fueron publicados correctamente.");
-
-        document.getElementById("buscador").value = "";
-
-        cerrarFormulario();
-
-        await cargarDatos();
-
-    } catch (error) {
-
-        console.error("Error al publicar:", error);
-
-        mensaje.textContent =
-            "No se pudo publicar. Intente nuevamente.";
-
-        alert(
-            "No se pudo guardar la publicación. Revise su conexión e intente otra vez."
-        );
-
-    } finally {
-
-        cargando = false;
-        boton.disabled = false;
-        boton.textContent = "Enviar";
-
-    }
-
-}
-
-
-/* CERRAR FORMULARIO */
-
-function cerrarFormulario() {
-
-    document.getElementById("formularioCrear").style.display = "none";
-
-}
-
-
-/* MOSTRAR MENCIONES */
-
-function verMenciones(id) {
-
-    let item = datos.find(x => x.id === id);
-
-    if (!item) return;
-
-    document.getElementById("tituloVentana").textContent =
-        "Menciones de: " + item.nombre;
-
-    let lista = document.getElementById("listaMenciones");
-
-    lista.innerHTML = "";
-
-    item.menciones.forEach((mencion, indice) => {
-
-        let titulo = document.createElement("div");
-        titulo.className = "titulo-perdido";
-        titulo.textContent = "PERDIDO " + (indice + 1);
-
-        let div = document.createElement("div");
-        div.className = "mencion";
-
-        let filaTipo = document.createElement("div");
-
-        let etiquetaTipo = document.createElement("span");
-        etiquetaTipo.className = "etiqueta-dato";
-        etiquetaTipo.textContent = "Tipo de mascota: ";
-
-        let valorTipo = document.createElement("span");
-        valorTipo.className = "valor-dato";
-        valorTipo.textContent = mencion.tipo || "";
-
-        filaTipo.appendChild(etiquetaTipo);
-        filaTipo.appendChild(valorTipo);
-
-        let filaUbicacion = document.createElement("div");
-
-        let etiquetaUbicacion = document.createElement("span");
-        etiquetaUbicacion.className = "etiqueta-dato";
-        etiquetaUbicacion.textContent = "Ubicación: ";
-
-        let valorUbicacion = document.createElement("span");
-        valorUbicacion.className = "valor-dato";
-        valorUbicacion.textContent = mencion.ubicacion || "";
-
-        filaUbicacion.appendChild(etiquetaUbicacion);
-        filaUbicacion.appendChild(valorUbicacion);
-
-        let texto = document.createElement("div");
-        texto.textContent = mencion.texto || "";
-
-        div.appendChild(filaTipo);
-        div.appendChild(filaUbicacion);
-        div.appendChild(texto);
-
-        lista.appendChild(titulo);
-        lista.appendChild(div);
-
-    });
-
-    document.getElementById("ventana").style.display = "block";
-
-}
-
-
-/* CERRAR VENTANA */
-
-function cerrarVentana() {
+</body> </html>
