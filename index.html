@@ -1184,9 +1184,14 @@ function verMenciones(id) {
         botonEliminar.className = "boton-eliminar";
         botonEliminar.textContent = "ELIMINAR CUADRO";
 
-        botonEliminar.onclick = function() {
-            eliminarCuadro(item.id);
-        };
+        botonEliminar.addEventListener("click", function(event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    alert("Botón de eliminación activado.");
+
+    eliminarCuadro(item.id);
+});
 
         lista.appendChild(botonEliminar);
 
