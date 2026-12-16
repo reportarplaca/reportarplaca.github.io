@@ -1349,9 +1349,81 @@ async function iniciarSesionAdmin() {
 }
 
 async function eliminarCuadro(id) {
+
     if (!adminActivo) {
         alert("No tienes permisos para eliminar publicaciones.");
         return;
+    }
+
+    const boton = document.querySelector(".boton-eliminar");
+
+    if (boton) {
+        boton.disabled = true;
+        boton.textContent = "ELIMINANDO...";
+    }
+
+    const confirmar = confirm(
+        "¿Seguro que quieres eliminar este cuadro y todas sus menciones? Esta acción no se puede deshacer."
+    );
+
+    if (!confirmar) {
+        if (boton) {
+            boton.disabled = false;
+            boton.textContent = "ELIMINAR CUADRO";
+        }
+        return;
+    }
+
+    try {
+
+        // Comprobar nuevamente los permisos
+        const comprobacion = await supabaseCliente.rpc("es_administrador");
+
+        if (comprobacion.error || comprobacion.data !== true) {
+            adminActivo = false;
+            alert("Tu sesión de administrador no está activa. Inicia sesión nuevamente.");
+            cerrarVentana();
+            return;
+        }
+
+        // Eliminar el cuadro en Supabase
+        const respuesta = await supabaseCliente.rpc(
+            "eliminar_nombre_admin",
+            { p_nombre_id: id }
+        );
+
+        if (respuesta.error) {
+            throw respuesta.error;
+        }
+
+        // Quitar el cuadro de la lista local inmediatamente
+        datos = datos.filter(item => Number(item.id) !== Number(id));
+
+        // Actualizar los cuadros visibles
+        mostrarCuadros();
+
+        // Cerrar la ventana
+        cerrarVentana();
+
+        alert("El cuadro y todas sus menciones fueron eliminados correctamente.");
+
+        // Volver a cargar los datos del servidor
+        await cargarDatos();
+
+    } catch (error) {
+
+        console.error("Error al eliminar:", error);
+
+        alert("No se pudo eliminar el cuadro:\n" + (error.message || "Error desconocido"));
+
+        if (boton) {
+            boton.disabled = false;
+            boton.textContent = "ELIMINAR CUADRO";
+        }
+
+    }
+
+}
     }
 
     const confirmar = confirm(
@@ -1377,25 +1449,36 @@ async function eliminarCuadro(id) {
 }
 
 async function cerrarSesionAdmin() {
-    await supabaseCliente.auth.signOut();
-    adminActivo = false;
-    cerrarVentana();
-    alert("Sesión de administrador cerrada.");
+
+    try {
+
+        await supabaseCliente.auth.signOut();
+
+        adminActivo = false;
+
+        cerrarVentana();
+
+        alert("Sesión de administrador cerrada.");
+
+    } catch (error) {
+
+        console.error("Error al cerrar sesión:", error);
+
+        alert("No se pudo cerrar la sesión.");
+
+    }
+
 }
     
 /* =====================================
    HACER FUNCIONES ACCESIBLES
 ===================================== */
 
-window.crearNombre = crearNombre;
-
-window.publicarNombre = publicarNombre;
-
-window.cerrarFormulario = cerrarFormulario;
-
-window.cerrarVentana = cerrarVentana;
-
-window.mostrarCuadros = mostrarCuadros;
+window.abrirAdmin = abrirAdmin;
+window.cerrarAdmin = cerrarAdmin;
+window.iniciarSesionAdmin = iniciarSesionAdmin;
+window.eliminarCuadro = eliminarCuadro;
+window.cerrarSesionAdmin = cerrarSesionAdmin;
 
 
 /* =====================================
