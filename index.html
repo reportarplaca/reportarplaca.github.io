@@ -1204,6 +1204,7 @@ function verMenciones(id) {
         lista.dataset.eventosConfigurados = "true";
 
         lista.addEventListener("click", function(e) {
+            alert("SE DETECTÓ UN CLIC EN LA LISTA");
 
             const boton = e.target.closest(
                 ".boton-eliminar-mencion, .boton-eliminar, .boton-sesion"
