@@ -1184,14 +1184,9 @@ function verMenciones(id) {
         botonEliminar.className = "boton-eliminar";
         botonEliminar.textContent = "ELIMINAR CUADRO";
 
-        botonEliminar.addEventListener("click", function(event) {
-    event.preventDefault();
-    event.stopPropagation();
-
-    alert("Botón de eliminación activado.");
-
-    eliminarCuadro(item.id);
-});
+        botonEliminar.onclick = function() {
+            eliminarCuadro(item.id);
+        };
 
         lista.appendChild(botonEliminar);
 
@@ -1333,44 +1328,6 @@ async function iniciarSesionAdmin() {
 
 async function eliminarCuadro(id) {
 
-    alert("Entré a la función de eliminación. ID: " + id);
-
-    if (!adminActivo) {
-        alert("No estás identificado como administrador.");
-        return;
-    }
-
-    const confirmar = window.confirm(
-        "¿Seguro que quieres eliminar este cuadro?"
-    );
-
-    if (!confirmar) return;
-
-    try {
-
-        const respuesta = await supabaseCliente.rpc(
-            "eliminar_nombre_admin",
-            { p_nombre_id: id }
-        );
-
-        if (respuesta.error) {
-            alert("ERROR DE SUPABASE: " + respuesta.error.message);
-            return;
-        }
-
-        alert("Supabase eliminó el cuadro.");
-
-        await cargarDatos();
-
-        cerrarVentana();
-
-    } catch (error) {
-
-        alert("ERROR: " + error.message);
-        console.error(error);
-
-    }
-}
     if (!adminActivo) {
         alert("No tienes permisos para eliminar publicaciones.");
         return;
