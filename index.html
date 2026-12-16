@@ -1318,11 +1318,8 @@ function verMenciones(id) {
     };
 
 
+```javascript
     // =================================================
-    // MOSTRAR LOS COMENTARIOS
-    // =================================================
-
-      // =================================================
     // MOSTRAR LOS COMENTARIOS
     // =================================================
 
@@ -1362,9 +1359,25 @@ function verMenciones(id) {
         ubicacion.appendChild(valorUbicacion);
 
 
+        const texto = document.createElement("div");
+
+        texto.innerHTML =
+            '<span class="etiqueta-dato">Mensaje:</span>';
+
+        const valorTexto = document.createElement("div");
+
+        valorTexto.className = "valor-dato";
+
+        valorTexto.textContent = mencion.texto || "";
+
+        texto.appendChild(valorTexto);
+
+
         caja.appendChild(tipo);
 
         caja.appendChild(ubicacion);
+
+        caja.appendChild(texto);
 
 
         // BOTÓN ELIMINAR COMENTARIO
@@ -1388,6 +1401,7 @@ function verMenciones(id) {
         lista.appendChild(caja);
 
     });
+```
 
 
     // =================================================
