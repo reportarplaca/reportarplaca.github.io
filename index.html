@@ -159,6 +159,13 @@ body {
     margin: 20px 0 5px;
     text-align: center;
 }
+    .titulo-reporte {
+    color: red;
+    font-size: 27px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 12px;
+}
 .mencion {
     background: #eee;
     padding: 12px;
@@ -983,9 +990,18 @@ function verMenciones(id) {
     // =================================================
     // MOSTRAR LOS COMENTARIOS
     // =================================================
-    item.menciones.forEach(function(mencion) {
+    let numeroReporte = 0; item.menciones.forEach(function(mencion) {
+        numeroReporte++;
+
+const tituloReporte = document.createElement("div");
+tituloReporte.className = "titulo-reporte";
+
+tituloReporte.textContent = numeroReporte === 1
+    ? "REPORTE"
+    : "REPORTE " + numeroReporte;
         const caja = document.createElement("div");
         caja.className = "mencion";
+        caja.appendChild(tituloReporte);
         const tipo = document.createElement("div");
         tipo.innerHTML =
             '<span class="etiqueta-dato">Tipo: </span>';
