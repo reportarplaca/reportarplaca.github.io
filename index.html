@@ -1164,6 +1164,10 @@ async function publicarNombre() {
 // 7. MOSTRAR LAS MENCIONES DE UN CUADRO
 // =====================================================
 
+// =====================================================
+// 7. MOSTRAR LAS MENCIONES DE UN CUADRO
+// =====================================================
+
 function verMenciones(id) {
 
     const item = datos.find(function (x) {
@@ -1180,82 +1184,69 @@ function verMenciones(id) {
     const ventana = document.getElementById("ventana");
     const titulo = document.getElementById("tituloVentana");
     const lista = document.getElementById("listaMenciones");
-    lista.onclick = function(e) {
-
-    const boton = e.target.closest(
-        ".boton-eliminar-mencion, .boton-eliminar"
-    );
-
-    if (boton) {
-        alert("EL BOTÓN FUE DETECTADO");
-    }
-
-};
 
     titulo.textContent = item.nombre;
+
     lista.innerHTML = "";
 
+
     // =================================================
-    // CONFIGURAR LOS CLICS UNA SOLA VEZ
+    // DETECTOR ÚNICO DE CLICS
     // =================================================
 
-    if (!lista.dataset.eventosConfigurados) {
+    lista.onclick = function(e) {
 
-        lista.dataset.eventosConfigurados = "true";
+        const objetivo = e.target instanceof Element
+            ? e.target
+            : e.target.parentElement;
 
-        lista.addEventListener("click", function(e) {
-            alert("SE DETECTÓ UN CLIC EN LA LISTA");
+        const boton = objetivo.closest(
+            ".boton-eliminar-mencion, .boton-eliminar, .boton-sesion"
+        );
 
-            const boton = e.target.closest(
-                ".boton-eliminar-mencion, .boton-eliminar, .boton-sesion"
+        if (!boton || !lista.contains(boton)) {
+            return;
+        }
+
+        e.preventDefault();
+
+
+        // ELIMINAR COMENTARIO
+
+        if (boton.classList.contains("boton-eliminar-mencion")) {
+
+            eliminarMencionAdmin(
+                boton.dataset.mencionId,
+                boton.dataset.nombreId,
+                boton
             );
 
-            if (!boton || !lista.contains(boton)) {
-                return;
-            }
+            return;
+        }
 
-            // ELIMINAR COMENTARIO
 
-            if (boton.classList.contains("boton-eliminar-mencion")) {
-                
-                alert("EL CLIC DEL BOTÓN SÍ FUNCIONA");
+        // ELIMINAR CUADRO
 
-                alert(
-    "ID DEL COMENTARIO: " + boton.dataset.mencionId +
-    "\nID DEL CUADRO: " + boton.dataset.nombreId
-);
+        if (boton.classList.contains("boton-eliminar")) {
 
-eliminarMencionAdmin(
-    boton.dataset.mencionId,
-    boton.dataset.nombreId,
-    boton
-);
+            eliminarCuadro(
+                boton.dataset.nombreId
+            );
 
-                return;
-            }
+            return;
+        }
 
-            // ELIMINAR CUADRO
 
-            if (boton.classList.contains("boton-eliminar")) {
+        // CERRAR SESIÓN
 
-                eliminarCuadro(
-                    boton.dataset.nombreId
-                );
+        if (boton.classList.contains("boton-sesion")) {
 
-                return;
-            }
+            cerrarAdmin();
 
-            // CERRAR SESIÓN
+            return;
+        }
 
-            if (boton.classList.contains("boton-sesion")) {
-
-                cerrarAdmin();
-
-            }
-
-        });
-
-    }
+    };
 
 
     // =================================================
@@ -1265,7 +1256,9 @@ eliminarMencionAdmin(
     item.menciones.forEach(function(mencion) {
 
         const caja = document.createElement("div");
+
         caja.className = "mencion";
+
 
         const tipo = document.createElement("div");
 
@@ -1275,6 +1268,7 @@ eliminarMencionAdmin(
         const valorTipo = document.createElement("span");
 
         valorTipo.className = "valor-dato";
+
         valorTipo.textContent = mencion.tipo || "No indicado";
 
         tipo.appendChild(valorTipo);
@@ -1303,13 +1297,16 @@ eliminarMencionAdmin(
         const valorTexto = document.createElement("div");
 
         valorTexto.className = "valor-dato";
+
         valorTexto.textContent = mencion.texto || "";
 
         texto.appendChild(valorTexto);
 
 
         caja.appendChild(tipo);
+
         caja.appendChild(ubicacion);
+
         caja.appendChild(texto);
 
 
