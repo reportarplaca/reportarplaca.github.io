@@ -662,7 +662,41 @@ body {
     </div>
 
 </div>
+<!-- ACCESO ADMINISTRADOR -->
 
+<button class="boton-admin" onclick="abrirAdmin()">
+    Administración
+</button>
+
+<div id="panelAdmin">
+
+    <div class="panel-admin-contenido">
+
+        <h2>Administrador</h2>
+
+        <input
+            type="email"
+            id="adminEmail"
+            placeholder="Correo electrónico">
+
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Contraseña">
+
+        <button class="boton-admin-entrar" onclick="iniciarSesionAdmin()">
+            Entrar
+        </button>
+
+        <button class="boton-admin-cerrar" onclick="cerrarAdmin()">
+            Cerrar
+        </button>
+
+        <div id="mensajeAdmin"></div>
+
+    </div>
+
+</div>
 <!-- BUSCADOR -->
 
 <div class="busqueda">
