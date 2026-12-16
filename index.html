@@ -377,7 +377,72 @@ body {
     margin-top: 12px;
     min-height: 20px;
 }
+/* ADMINISTRADOR */
 
+.boton-admin {
+    display: block;
+    margin: 30px auto;
+    background: #333;
+    color: white;
+    border: 2px solid black;
+    padding: 10px 20px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#panelAdmin {
+    display: none;
+    position: fixed;
+    z-index: 30;
+    inset: 0;
+    background: rgba(0,0,0,.75);
+    padding: 20px;
+}
+
+.panel-admin-contenido {
+    background: white;
+    border: 2px solid black;
+    max-width: 400px;
+    margin: 70px auto;
+    padding: 25px;
+    text-align: center;
+}
+
+.panel-admin-contenido input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    font-size: 17px;
+    border: 2px solid black;
+}
+
+.boton-admin-entrar {
+    background: #006b38;
+    color: white;
+    padding: 10px 20px;
+    border: 2px solid black;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.boton-admin-cerrar {
+    background: red;
+    color: white;
+    padding: 10px 20px;
+    border: 2px solid black;
+    cursor: pointer;
+    margin: 8px;
+}
+
+.boton-eliminar {
+    background: red;
+    color: white;
+    border: 2px solid black;
+    padding: 12px 20px;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 15px 0;
+}
 /* MÓVILES */
 
 @media(max-width: 600px) {
