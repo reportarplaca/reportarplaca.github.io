@@ -446,6 +446,23 @@ body {
     font-size: 15px;
 }
 
+/* BOTÓN ELIMINAR COMENTARIO */
+.boton-eliminar-mencion {
+    display: block;
+    background: #b00000;
+    color: white;
+    padding: 9px 15px;
+    border: 2px solid black;
+    margin: 10px auto 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.boton-eliminar-mencion:hover {
+    background: #e00000;
+}
+
 /* MÓVILES */
 @media(max-width: 600px) {
 
@@ -761,10 +778,8 @@ function iniciarSupabase() {
 
         cargarDatos();
 
-        // Revisar si existe una sesión anterior
         revisarSesionAdmin();
 
-        // Actualizar cada 15 segundos
         setInterval(cargarDatos, 15000);
 
     } catch (error) {
@@ -1154,6 +1169,17 @@ function verMenciones(id) {
 
     lista.innerHTML = "";
 
+    if (item.menciones.length === 0) {
+
+        const aviso = document.createElement("p");
+
+        aviso.textContent =
+            "Este cuadro todavía no tiene comentarios.";
+
+        lista.appendChild(aviso);
+
+    }
+
     item.menciones.forEach((mencion, indice) => {
 
         const titulo = document.createElement("div");
@@ -1215,6 +1241,26 @@ function verMenciones(id) {
         lista.appendChild(titulo);
 
         lista.appendChild(div);
+
+        /* BOTÓN PARA ELIMINAR ESTE COMENTARIO */
+
+        if (adminActivo) {
+
+            const botonComentario = document.createElement("button");
+
+            botonComentario.className = "boton-eliminar-mencion";
+
+            botonComentario.textContent = "ELIMINAR COMENTARIO";
+
+            botonComentario.onclick = function() {
+
+                eliminarMencionAdmin(mencion.id, item.id);
+
+            };
+
+            lista.appendChild(botonComentario);
+
+        }
 
     });
 
@@ -1337,6 +1383,10 @@ async function revisarSesionAdmin() {
 
             await supabaseCliente.auth.signOut();
 
+        } else if (window.idMencionActual !== null) {
+
+            verMenciones(window.idMencionActual);
+
         }
 
     } catch (error) {
@@ -1434,7 +1484,76 @@ async function iniciarSesionAdmin() {
 
 
 /* =====================================
-   ELIMINAR CUADRO
+   ELIMINAR COMENTARIO INDIVIDUAL
+===================================== */
+
+async function eliminarMencionAdmin(mencionId, nombreId) {
+
+    if (!adminActivo) {
+
+        alert("Debe iniciar sesión como administrador.");
+
+        return;
+
+    }
+
+    try {
+
+        const autorizado = await verificarAdmin();
+
+        if (!autorizado) {
+
+            adminActivo = false;
+
+            alert("Su sesión no tiene permisos de administrador.");
+
+            return;
+
+        }
+
+        if (!confirm(
+            "¿Está seguro de eliminar solamente este comentario?"
+        )) {
+
+            return;
+
+        }
+
+        const respuesta = await supabaseCliente.rpc(
+            "eliminar_mencion_admin",
+            {
+                p_mencion_id: mencionId
+            }
+        );
+
+        if (respuesta.error) {
+
+            throw respuesta.error;
+
+        }
+
+        alert("Comentario eliminado correctamente.");
+
+        await cargarDatos();
+
+        verMenciones(nombreId);
+
+    } catch (error) {
+
+        console.error("Error eliminando comentario:", error);
+
+        alert(
+            "No se pudo eliminar el comentario.\n\n" +
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================
+   ELIMINAR CUADRO COMPLETO
 ===================================== */
 
 async function eliminarCuadro(id) {
@@ -1447,7 +1566,6 @@ async function eliminarCuadro(id) {
 
     }
 
-    // Comprobar nuevamente los permisos
     const autorizado = await verificarAdmin();
 
     if (!autorizado) {
@@ -1555,6 +1673,8 @@ window.cerrarAdmin = cerrarAdmin;
 window.iniciarSesionAdmin = iniciarSesionAdmin;
 
 window.eliminarCuadro = eliminarCuadro;
+
+window.eliminarMencionAdmin = eliminarMencionAdmin;
 
 window.cerrarSesionAdmin = cerrarSesionAdmin;
 
