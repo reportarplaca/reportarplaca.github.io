@@ -1180,6 +1180,17 @@ function verMenciones(id) {
     const ventana = document.getElementById("ventana");
     const titulo = document.getElementById("tituloVentana");
     const lista = document.getElementById("listaMenciones");
+    lista.onclick = function(e) {
+
+    const boton = e.target.closest(
+        ".boton-eliminar-mencion, .boton-eliminar"
+    );
+
+    if (boton) {
+        alert("EL BOTÓN FUE DETECTADO");
+    }
+
+};
 
     titulo.textContent = item.nombre;
     lista.innerHTML = "";
