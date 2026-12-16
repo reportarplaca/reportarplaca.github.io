@@ -377,7 +377,72 @@ body {
     margin-top: 12px;
     min-height: 20px;
 }
+/* ADMINISTRADOR */
 
+.boton-admin {
+    display: block;
+    margin: 30px auto;
+    background: #333;
+    color: white;
+    border: 2px solid black;
+    padding: 10px 20px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#panelAdmin {
+    display: none;
+    position: fixed;
+    z-index: 30;
+    inset: 0;
+    background: rgba(0,0,0,.75);
+    padding: 20px;
+}
+
+.panel-admin-contenido {
+    background: white;
+    border: 2px solid black;
+    max-width: 400px;
+    margin: 70px auto;
+    padding: 25px;
+    text-align: center;
+}
+
+.panel-admin-contenido input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    font-size: 17px;
+    border: 2px solid black;
+}
+
+.boton-admin-entrar {
+    background: #006b38;
+    color: white;
+    padding: 10px 20px;
+    border: 2px solid black;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.boton-admin-cerrar {
+    background: red;
+    color: white;
+    padding: 10px 20px;
+    border: 2px solid black;
+    cursor: pointer;
+    margin: 8px;
+}
+
+.boton-eliminar {
+    background: red;
+    color: white;
+    border: 2px solid black;
+    padding: 12px 20px;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 15px 0;
+}
 /* MÓVILES */
 
 @media(max-width: 600px) {
@@ -597,7 +662,41 @@ body {
     </div>
 
 </div>
+<!-- ACCESO ADMINISTRADOR -->
 
+<button class="boton-admin" onclick="abrirAdmin()">
+    Administración
+</button>
+
+<div id="panelAdmin">
+
+    <div class="panel-admin-contenido">
+
+        <h2>Administrador</h2>
+
+        <input
+            type="email"
+            id="adminEmail"
+            placeholder="Correo electrónico">
+
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Contraseña">
+
+        <button class="boton-admin-entrar" onclick="iniciarSesionAdmin()">
+            Entrar
+        </button>
+
+        <button class="boton-admin-cerrar" onclick="cerrarAdmin()">
+            Cerrar
+        </button>
+
+        <div id="mensajeAdmin"></div>
+
+    </div>
+
+</div>
 <!-- BUSCADOR -->
 
 <div class="busqueda">
@@ -654,6 +753,7 @@ let supabaseCliente = null;
 let datos = [];
 
 let cargando = false;
+    let adminActivo = false;
 
 
 /* =====================================
@@ -672,6 +772,7 @@ function iniciarSupabase() {
             SUPABASE_URL,
             SUPABASE_KEY
         );
+        verificarAdmin();
 
         cargarDatos();
 
@@ -1154,7 +1255,30 @@ function verMenciones(id) {
     });
 
     document.getElementById("ventana").style.display = "block";
+    if (adminActivo) {
 
+        const botonEliminar = document.createElement("button");
+
+        botonEliminar.className = "boton-eliminar";
+
+        botonEliminar.textContent = "ELIMINAR CUADRO";
+
+        botonEliminar.onclick = function() {
+            eliminarCuadro(item.id);
+        };
+
+        lista.appendChild(botonEliminar);
+
+        const botonSalir = document.createElement("button");
+
+        botonSalir.className = "boton-admin-cerrar";
+
+        botonSalir.textContent = "Cerrar sesión de administrador";
+
+        botonSalir.onclick = cerrarSesionAdmin;
+
+        lista.appendChild(botonSalir);
+    }
 }
 
 
@@ -1168,7 +1292,97 @@ function cerrarVentana() {
 
 }
 
+/* =====================================
+   ADMINISTRADOR
+===================================== */
 
+function abrirAdmin() {
+    document.getElementById("panelAdmin").style.display = "block";
+}
+
+function cerrarAdmin() {
+    document.getElementById("panelAdmin").style.display = "none";
+}
+
+async function verificarAdmin() {
+    if (!supabaseCliente) return;
+
+    const respuesta = await supabaseCliente.rpc("es_administrador");
+
+    adminActivo = !respuesta.error && respuesta.data === true;
+}
+
+async function iniciarSesionAdmin() {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+    const mensaje = document.getElementById("mensajeAdmin");
+
+    if (!email || !password) {
+        mensaje.textContent = "Escriba su correo y contraseña.";
+        return;
+    }
+
+    const respuesta = await supabaseCliente.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (respuesta.error) {
+        mensaje.textContent = "Correo o contraseña incorrectos.";
+        return;
+    }
+
+    const comprobacion = await supabaseCliente.rpc("es_administrador");
+
+    if (comprobacion.error || comprobacion.data !== true) {
+        adminActivo = false;
+        await supabaseCliente.auth.signOut();
+        mensaje.textContent = "Esta cuenta no tiene permisos de administrador.";
+        return;
+    }
+
+    adminActivo = true;
+    document.getElementById("adminPassword").value = "";
+    cerrarAdmin();
+
+    alert("Sesión de administrador iniciada correctamente.");
+}
+
+async function eliminarCuadro(id) {
+    if (!adminActivo) {
+        alert("No tienes permisos para eliminar publicaciones.");
+        return;
+    }
+
+    const confirmar = confirm(
+        "¿Seguro que quieres eliminar este cuadro y todas sus menciones? Esta acción no se puede deshacer."
+    );
+
+    if (!confirmar) return;
+
+    const respuesta = await supabaseCliente.rpc(
+        "eliminar_nombre_admin",
+        { p_nombre_id: id }
+    );
+
+    if (respuesta.error) {
+        alert("No se pudo eliminar: " + respuesta.error.message);
+        return;
+    }
+
+    cerrarVentana();
+    await cargarDatos();
+
+    alert("El cuadro y sus menciones fueron eliminados.");
+}
+
+async function cerrarSesionAdmin() {
+    await supabaseCliente.auth.signOut();
+    adminActivo = false;
+    cerrarVentana();
+    alert("Sesión de administrador cerrada.");
+}
+    
 /* =====================================
    HACER FUNCIONES ACCESIBLES
 ===================================== */
