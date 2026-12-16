@@ -1334,6 +1334,13 @@ async function iniciarSesionAdmin() {
 
 async function eliminarCuadro(id) {
 
+     alert("LA FUNCIÓN DE ELIMINAR SÍ ESTÁ FUNCIONANDO. ID: " + id);
+
+    if (!adminActivo) {
+        alert("No tienes permisos para eliminar publicaciones.");
+        return;
+    }
+
     if (!adminActivo) {
         alert("No tienes permisos para eliminar publicaciones.");
         return;
