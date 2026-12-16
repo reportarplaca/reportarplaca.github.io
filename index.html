@@ -1019,6 +1019,10 @@ nombre.style.fontWeight = "900";
 nombre.style.webkitTextStroke = "1.2px black";
 nombre.style.textShadow = "0.3px 0 black, -0.3px 0 black";
 
+        if (window.matchMedia("(max-width: 600px)").matches) {
+    nombre.style.fontSize = "23px";
+}
+
 
         const estrellas = document.createElement("div");
 
