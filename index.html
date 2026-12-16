@@ -1349,6 +1349,65 @@ async function iniciarSesionAdmin() {
 }
 
 async function eliminarCuadro(id) {
+
+    if (!adminActivo) {
+        alert("No tienes permisos para eliminar publicaciones.");
+        return;
+    }
+
+    const boton = document.querySelector(".boton-eliminar");
+
+    const confirmar = confirm(
+        "¿Seguro que quieres eliminar este cuadro y todas sus menciones?"
+    );
+
+    if (!confirmar) return;
+
+    try {
+
+        if (boton) {
+            boton.disabled = true;
+            boton.textContent = "ELIMINANDO...";
+        }
+
+        const respuesta = await supabaseCliente.rpc(
+            "eliminar_nombre_admin",
+            {
+                p_nombre_id: id
+            }
+        );
+
+        if (respuesta.error) {
+            throw respuesta.error;
+        }
+
+        if (respuesta.data !== true) {
+            alert("No se encontró el cuadro que intentas eliminar.");
+            return;
+        }
+
+        alert("¡Cuadro eliminado correctamente!");
+
+        cerrarVentana();
+
+        await cargarDatos();
+
+    } catch (error) {
+
+        console.error("Error al eliminar:", error);
+
+        alert(
+            "ERROR AL ELIMINAR:\n" +
+            (error.message || "Error desconocido")
+        );
+
+        if (boton) {
+            boton.disabled = false;
+            boton.textContent = "ELIMINAR CUADRO";
+        }
+
+    }
+}
     if (!adminActivo) {
         alert("No tienes permisos para eliminar publicaciones.");
         return;
@@ -1396,6 +1455,7 @@ window.cerrarFormulario = cerrarFormulario;
 window.cerrarVentana = cerrarVentana;
 
 window.mostrarCuadros = mostrarCuadros;
+    window.eliminarCuadro = eliminarCuadro;
 
 
 /* =====================================
