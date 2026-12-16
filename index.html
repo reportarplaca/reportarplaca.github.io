@@ -463,6 +463,11 @@ body {
     background: #e00000;
 }
 
+.boton-eliminar-mencion:disabled {
+    background: #777;
+    cursor: wait;
+}
+
 /* MÓVILES */
 @media(max-width: 600px) {
 
@@ -752,9 +757,13 @@ let supabaseCliente = null;
 
 let datos = [];
 
-let cargando = false;
-
 let adminActivo = false;
+
+/* Control de cargas para evitar que se pierdan actualizaciones */
+let cargaDatosPromise = Promise.resolve();
+
+/* Evita iniciar dos veces la eliminación del mismo comentario */
+let eliminacionesEnCurso = new Set();
 
 window.idMencionActual = null;
 
@@ -796,101 +805,114 @@ function iniciarSupabase() {
 
 /* =====================================
    CARGAR DATOS
+   CORREGIDO: LAS CARGAS SE HACEN EN ORDEN
 ===================================== */
 
-async function cargarDatos() {
+function cargarDatos() {
 
-    if (!supabaseCliente || cargando) {
-        return;
+    if (!supabaseCliente) {
+        return Promise.resolve();
     }
 
-    cargando = true;
+    const actualizarDatos = async function() {
 
-    try {
+        try {
 
-        const respuestaNombres = await supabaseCliente
-            .from("nombres")
-            .select("*");
+            const respuestaNombres = await supabaseCliente
+                .from("nombres")
+                .select("*");
 
-        if (respuestaNombres.error) {
-            throw respuestaNombres.error;
-        }
+            if (respuestaNombres.error) {
+                throw respuestaNombres.error;
+            }
 
-        const nombres = respuestaNombres.data || [];
+            const nombres = respuestaNombres.data || [];
 
-        if (nombres.length === 0) {
+            if (nombres.length === 0) {
 
-            datos = [];
+                datos = [];
+
+                mostrarCuadros();
+
+                return;
+
+            }
+
+            const ids = nombres.map(item => item.id);
+
+            const respuestaMenciones = await supabaseCliente
+                .from("menciones")
+                .select("*")
+                .in("nombre_id", ids)
+                .order("created_at", { ascending: false });
+
+            if (respuestaMenciones.error) {
+                throw respuestaMenciones.error;
+            }
+
+            const menciones = respuestaMenciones.data || [];
+
+            datos = nombres.map(item => {
+
+                const mencionesDelNombre = menciones
+
+                    .filter(m =>
+                        Number(m.nombre_id) === Number(item.id)
+                    )
+
+                    .map(m => ({
+                        id: m.id,
+                        tipo: m.tipo,
+                        ubicacion: m.ubicacion,
+                        texto: m.texto,
+                        created_at: m.created_at
+                    }));
+
+                const veces = Number(item.veces) || 1;
+
+                return {
+
+                    id: item.id,
+
+                    nombre: item.nombre,
+
+                    menciones: mencionesDelNombre,
+
+                    veces: veces,
+
+                    estrellas: Math.min(5, veces),
+
+                    created_at: item.created_at
+
+                };
+
+            });
 
             mostrarCuadros();
 
-            return;
+        } catch (error) {
+
+            console.error("Error al cargar datos:", error);
+
+            document.getElementById("mensajeEstado").textContent =
+                "Error al cargar las publicaciones.";
+
         }
 
-        const ids = nombres.map(item => item.id);
+    };
 
-        const respuestaMenciones = await supabaseCliente
-            .from("menciones")
-            .select("*")
-            .in("nombre_id", ids)
-            .order("created_at", { ascending: false });
+    /*
+       Cada actualización espera a que termine la anterior.
+       Así una actualización automática no bloquea la
+       actualización que ocurre después de eliminar.
+    */
 
-        if (respuestaMenciones.error) {
-            throw respuestaMenciones.error;
-        }
+    cargaDatosPromise = cargaDatosPromise.then(
+        actualizarDatos,
+        actualizarDatos
+    );
 
-        const menciones = respuestaMenciones.data || [];
-
-        datos = nombres.map(item => {
-
-            const mencionesDelNombre = menciones
-
-                .filter(m =>
-                    Number(m.nombre_id) === Number(item.id)
-                )
-
-                .map(m => ({
-                    id: m.id,
-                    tipo: m.tipo,
-                    ubicacion: m.ubicacion,
-                    texto: m.texto,
-                    created_at: m.created_at
-                }));
-
-            const veces = Number(item.veces) || 1;
-
-            return {
-
-                id: item.id,
-
-                nombre: item.nombre,
-
-                menciones: mencionesDelNombre,
-
-                veces: veces,
-
-                estrellas: Math.min(5, veces),
-
-                created_at: item.created_at
-
-            };
-
-        });
-
-        mostrarCuadros();
-
-    } catch (error) {
-
-        console.error("Error al cargar datos:", error);
-
-        document.getElementById("mensajeEstado").textContent =
-            "Error al cargar las publicaciones.";
-
-    } finally {
-
-        cargando = false;
-
-    }
+    return cargaDatosPromise;
 
 }
 
@@ -1254,7 +1276,11 @@ function verMenciones(id) {
 
             botonComentario.onclick = function() {
 
-                eliminarMencionAdmin(mencion.id, item.id);
+                eliminarMencionAdmin(
+                    mencion.id,
+                    item.id,
+                    botonComentario
+                );
 
             };
 
@@ -1485,9 +1511,22 @@ async function iniciarSesionAdmin() {
 
 /* =====================================
    ELIMINAR COMENTARIO INDIVIDUAL
+   CORREGIDO
 ===================================== */
 
-async function eliminarMencionAdmin(mencionId, nombreId) {
+async function eliminarMencionAdmin(
+    mencionId,
+    nombreId,
+    boton
+) {
+
+    const idUnico = String(mencionId);
+
+    /* Evitar doble eliminación del mismo comentario */
+
+    if (eliminacionesEnCurso.has(idUnico)) {
+        return;
+    }
 
     if (!adminActivo) {
 
@@ -1497,7 +1536,19 @@ async function eliminarMencionAdmin(mencionId, nombreId) {
 
     }
 
+    eliminacionesEnCurso.add(idUnico);
+
+    if (boton) {
+
+        boton.disabled = true;
+
+        boton.textContent = "ELIMINANDO...";
+
+    }
+
     try {
+
+        /* Verificar permisos */
 
         const autorizado = await verificarAdmin();
 
@@ -1505,11 +1556,13 @@ async function eliminarMencionAdmin(mencionId, nombreId) {
 
             adminActivo = false;
 
-            alert("Su sesión no tiene permisos de administrador.");
-
-            return;
+            throw new Error(
+                "Su sesión no tiene permisos de administrador."
+            );
 
         }
+
+        /* Confirmar eliminación */
 
         if (!confirm(
             "¿Está seguro de eliminar solamente este comentario?"
@@ -1518,6 +1571,8 @@ async function eliminarMencionAdmin(mencionId, nombreId) {
             return;
 
         }
+
+        /* Eliminar en Supabase */
 
         const respuesta = await supabaseCliente.rpc(
             "eliminar_mencion_admin",
@@ -1532,20 +1587,45 @@ async function eliminarMencionAdmin(mencionId, nombreId) {
 
         }
 
-        alert("Comentario eliminado correctamente.");
+        /*
+           Esperar la actualización completa de los datos.
+           La nueva carga queda detrás de cualquier carga
+           automática que ya estuviera en marcha.
+        */
 
         await cargarDatos();
 
+        /* Actualizar la ventana con los datos nuevos */
+
         verMenciones(nombreId);
+
+        alert("Comentario eliminado correctamente.");
 
     } catch (error) {
 
-        console.error("Error eliminando comentario:", error);
+        console.error(
+            "Error eliminando comentario:",
+            error
+        );
 
         alert(
             "No se pudo eliminar el comentario.\n\n" +
-            error.message
+            (error.message || "Error desconocido")
         );
+
+    } finally {
+
+        /* Liberar el bloqueo para permitir otras eliminaciones */
+
+        eliminacionesEnCurso.delete(idUnico);
+
+        if (boton && boton.isConnected) {
+
+            boton.disabled = false;
+
+            boton.textContent = "ELIMINAR COMENTARIO";
+
+        }
 
     }
 
