@@ -753,6 +753,7 @@ let supabaseCliente = null;
 let datos = [];
 
 let cargando = false;
+    let adminActivo = false;
 
 
 /* =====================================
@@ -771,6 +772,7 @@ function iniciarSupabase() {
             SUPABASE_URL,
             SUPABASE_KEY
         );
+        verificarAdmin();
 
         cargarDatos();
 
@@ -1253,7 +1255,30 @@ function verMenciones(id) {
     });
 
     document.getElementById("ventana").style.display = "block";
+    if (adminActivo) {
 
+        const botonEliminar = document.createElement("button");
+
+        botonEliminar.className = "boton-eliminar";
+
+        botonEliminar.textContent = "ELIMINAR CUADRO";
+
+        botonEliminar.onclick = function() {
+            eliminarCuadro(item.id);
+        };
+
+        lista.appendChild(botonEliminar);
+
+        const botonSalir = document.createElement("button");
+
+        botonSalir.className = "boton-admin-cerrar";
+
+        botonSalir.textContent = "Cerrar sesión de administrador";
+
+        botonSalir.onclick = cerrarSesionAdmin;
+
+        lista.appendChild(botonSalir);
+    }
 }
 
 
@@ -1267,7 +1292,97 @@ function cerrarVentana() {
 
 }
 
+/* =====================================
+   ADMINISTRADOR
+===================================== */
 
+function abrirAdmin() {
+    document.getElementById("panelAdmin").style.display = "block";
+}
+
+function cerrarAdmin() {
+    document.getElementById("panelAdmin").style.display = "none";
+}
+
+async function verificarAdmin() {
+    if (!supabaseCliente) return;
+
+    const respuesta = await supabaseCliente.rpc("es_administrador");
+
+    adminActivo = !respuesta.error && respuesta.data === true;
+}
+
+async function iniciarSesionAdmin() {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+    const mensaje = document.getElementById("mensajeAdmin");
+
+    if (!email || !password) {
+        mensaje.textContent = "Escriba su correo y contraseña.";
+        return;
+    }
+
+    const respuesta = await supabaseCliente.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (respuesta.error) {
+        mensaje.textContent = "Correo o contraseña incorrectos.";
+        return;
+    }
+
+    const comprobacion = await supabaseCliente.rpc("es_administrador");
+
+    if (comprobacion.error || comprobacion.data !== true) {
+        adminActivo = false;
+        await supabaseCliente.auth.signOut();
+        mensaje.textContent = "Esta cuenta no tiene permisos de administrador.";
+        return;
+    }
+
+    adminActivo = true;
+    document.getElementById("adminPassword").value = "";
+    cerrarAdmin();
+
+    alert("Sesión de administrador iniciada correctamente.");
+}
+
+async function eliminarCuadro(id) {
+    if (!adminActivo) {
+        alert("No tienes permisos para eliminar publicaciones.");
+        return;
+    }
+
+    const confirmar = confirm(
+        "¿Seguro que quieres eliminar este cuadro y todas sus menciones? Esta acción no se puede deshacer."
+    );
+
+    if (!confirmar) return;
+
+    const respuesta = await supabaseCliente.rpc(
+        "eliminar_nombre_admin",
+        { p_nombre_id: id }
+    );
+
+    if (respuesta.error) {
+        alert("No se pudo eliminar: " + respuesta.error.message);
+        return;
+    }
+
+    cerrarVentana();
+    await cargarDatos();
+
+    alert("El cuadro y sus menciones fueron eliminados.");
+}
+
+async function cerrarSesionAdmin() {
+    await supabaseCliente.auth.signOut();
+    adminActivo = false;
+    cerrarVentana();
+    alert("Sesión de administrador cerrada.");
+}
+    
 /* =====================================
    HACER FUNCIONES ACCESIBLES
 ===================================== */
